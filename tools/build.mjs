@@ -30,6 +30,7 @@ import { bucketRows, splitBuckets, decide } from './i18n-backfill.mjs';
    让首次打开不再冷算 6~7s。签名口径仍然只有 src/core/layoutcache.js 一份。 */
 import { buildPayload, writeLayoutFile, assertLayoutFile, embedPreLayout, LAYOUT_FILE } from './prelayout.mjs';
 import { loadMG as loadMGShared } from './lib/loadmg.mjs';
+import { inlineScripts, leakedPrivateFiles } from './inline-scripts.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src');
@@ -589,7 +590,9 @@ function edgeBody(e) {
   if (e.kind === 'equivalence') {
     return (e.proofs || []).map(p => `**${p.label || ''}**\n\n${(p.text || '').trim()}`).join('\n\n');
   }
-  return (e.note || '').trim();
+  const note = (e.note || '').trim();
+  if (!note && e.kind === 'definition') return '此边记录定义或概念引用，未提供独立说明；不表示逻辑推出。';
+  return note;
 }
 /** 边的补充说明（definition / analogy 的 note 已经当正文用过了，不再重复） */
 function edgeTail(e) {
@@ -2857,13 +2860,19 @@ function buildSingleFile(C, preLayout) {
   });
 
   // 内联 JS（按出现顺序）
-  const missing = [];
-  html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => {
-    const f = path.join(ROOT, src);
-    if (!fs.existsSync(f)) { missing.push(src); return m; }
-    const js = fs.readFileSync(f, 'utf8');
-    return '<script>\n' + js + '\n</script>';
-  });
+  /* ⭐ 私人本地文件（src/data/local/*，除 *.example.js）默认**不**内联进公开构建物（见 tools/inline-scripts.mjs）；
+     私人自用单文件才显式加 --with-local-notes。 */
+  const withLocal = process.argv.includes('--with-local-notes');
+  const inl = inlineScripts(html, ROOT, { withLocal });
+  html = inl.html;
+  const missing = inl.missing;
+  if (inl.privateExcluded.length) console.log('  · 私人本地文件未内联（公开构建）：' + inl.privateExcluded.join(', '));
+  if (withLocal) {
+    console.warn('  ⚠ --with-local-notes：产物含私人本地内容，仅供自用，⛔ 不得提交 / 发布。');
+  } else {
+    const leaks = leakedPrivateFiles(html, ROOT);
+    if (leaks.length) { console.error('✗ 隐私门：公开构建物含私人本地文件内容：' + leaks.join(', ')); process.exit(1); }
+  }
 
   // 外部内容包在单文件里读不到（file:// 禁止 fetch），提示一下即可，不影响使用
   return { html, missing };
