@@ -203,7 +203,7 @@ window.MG = window.MG || {};
         '',
         '$$\\mathrm{Cond} \\;\\simeq\\; \\widehat{\\mathbf{FCHaus}}$$'
       ].join('\n'),
-      notes: '两个方向：$\\mathbf{CHaus}$ 上的层限制到 $\\mathbf{FCHaus}$ 上仍是层（覆盖变少了，层的条件只会更容易满足）；反过来，$\\mathbf{FCHaus}$ 上的层 $X$ 沿「自由对象到 $S$ 的映射」取滤过余极限延拓回 $\\mathbf{CHaus}$，得到的就是粘合出来的那个值。',
+      notes: "限制函子是等价，由稠密子景的比较引理得到：自由紧 Hausdorff 对象构成满子范畴，每个紧 Hausdorff 对象都有自由对象的满射覆盖，且子景带诱导拓扑。延拓在 $S$ 处是相容截面族的极限，而非滤过余极限。具体地，取自由满射 $P\\to S$，再取自由满射 $Q\\to P\\times_S P$；延拓值由两条投影诱导的 $X(P)\\rightrightarrows X(Q)$ 的等化子给出。",
       refs: ['Le Stum, An introduction to condensed mathematics, §4']
     },
 
@@ -302,11 +302,7 @@ window.MG = window.MG || {};
         '',
         '记作 $\\mathrm{CondAb}$。'
       ].join('\n'),
-      notes: [
-        '一般定义见「阿贝尔层」—— 凝聚态阿贝尔群就是 $\\mathcal{T} = \\mathrm{Cond}$ 的那个特例。',
-        '在紧 Hausdorff 这个场地里层条件可以化简：**$M$ 是凝聚态阿贝尔群 $\\iff$ 它保有限积**（一般拓扑斯上没有这么干净的判据）。',
-        '记号：$\\operatorname{Hom}_{\\mathbb{Z}}(M, N) := \\operatorname{Hom}_{\\mathrm{CondAb}}(M, N)$。'
-      ].join('\n\n'),
+      notes: "凝聚态阿贝尔群是凝聚态景上的阿贝尔群值层。限制到 Stonean 测试景后，层条件等价于将有限不交并送到有限积；在整个紧 Hausdorff 景上还须满足满射的下降条件。采用固定小景或固定基数版本。普通 Hom 记作 $\\operatorname{Hom}_{\\mathbb{Z}}(M,N):=\\operatorname{Hom}_{\\mathrm{CondAb}}(M,N)$，内 Hom 则用下划线区分。",
       refs: ['Le Stum, An introduction to condensed mathematics, §6.1']
     },
 
@@ -319,14 +315,8 @@ window.MG = window.MG || {};
       title: '截面函子 $\\Gamma(F, -)$',
       regions: ['condensed'],
       tags: ['凝聚态', '截面', '正合'],
-      statement: [
-        '设 $F \\in \\mathbf{FCHaus}$。则**截面函子**',
-        '',
-        '$$\\Gamma(F, -) : \\mathrm{CondAb} \\longrightarrow \\mathbf{Ab}, \\qquad M \\mapsto \\Gamma(F, M) := M(F)$$',
-        '',
-        '保**所有极限与所有余极限**。'
-      ].join('\n'),
-      notes: "理由：层在 $F$ 处的截面是「逐点」算出来的，而 $\\mathbf{Ab}$ 里有限积与有限余积一致、滤过余极限正合。\n\n这条是**把 $\\mathrm{CondAb}$ 的性质逐点归到 $\\mathbf{Ab}$** 的通道 —— 下面的 AB 公理那一条就是靠它推出来的。\n\n⭐ 推论：$\\Gamma(F,-)$ 还是**正合**的（既保核又保余核）—— 这正是「自由紧 Hausdorff 空间给投射对象」的根源。",
+      statement: "在固定小凝聚态景中，设 $F$ 为 Stonean 测试对象（特别地，自由紧 Hausdorff 测试对象）。则截面函子\n\n$$\\Gamma(F,-):\\mathrm{CondAb}\\to\\mathbf{Ab},\\qquad M\\mapsto M(F)$$\n\n保所有小极限与余极限。",
+      notes: "按固定小景（或固定基数的凝聚态范畴）的约定，在 Stonean 测试景上，凝聚态阿贝尔群可表示为将有限不交并送到有限积的反变阿贝尔群值函子。理由是覆盖可由有限不交并的满射给出，Stonean 目标上的满射分裂；余下的层条件即有限不交并条件。比较定理给出与原景的等价。\n\n在该函子范畴中逐点极限保有限积条件；逐点任意小余极限也保该条件，因为在 $\\mathbf{Ab}$ 中有限积就是有限余积，而余极限与余极限交换。因此截面保所有小极限与小余极限，尤其正合。一般紧 Hausdorff 测试对象上的余极限不能这样逐点计算。",
       refs: ['Le Stum, Lemma 6.1.3']
     },
 
@@ -339,22 +329,8 @@ window.MG = window.MG || {};
       title: 'Grothendieck 的 AB 公理（AB1–AB6）',
       regions: ['homology'],
       tags: ['同调代数', 'AB 公理', '正合'],
-      statement: [
-        '范畴 $\\mathcal{C}$ 的**正合性等级**（Grothendieck 的 AB 公理）逐条加强如下：',
-        '',
-        '1. **AB1**：预阿贝尔范畴；',
-        '2. **AB2**：阿贝尔范畴；',
-        '3. **AB3**：AB2 且有所有余极限（**AB3\\*** 是对偶）；',
-        '4. **AB4**：AB3 且**余积正合**（**AB4\\*** 是对偶）；',
-        '5. **AB5**：AB4 且**滤过余极限正合**（**AB5\\*** 是对偶）；',
-        '6. **AB6**：AB5 且**滤过余极限与积交换**（**AB5\\*** 是对偶）。'
-      ].join('\n'),
-      notes: [
-        '一个字读法：**头两条补的是「态射有没有核与余核、单满正不正则」；后面几条一路在补「越来越多的余极限操作是正合的、并且和别的操作交换」。**',
-        '⭐ **这些公理之间还有蕴含关系**（见「AB5 与 AB3*/AB4* 的关系」）：Grothendieck 范畴自动满足 AB3\\*；AB5 与 AB5\\* 互斥（除零范畴外不能同时成立）；\n\n拓扑斯上的 $\\mathbf{Ab}(\\mathcal{T})$ 停在 AB5 + AB3\\*，而 $\\mathrm{CondAb}$ 能上到 AB6 + AB4\\*。',
-        '⭐ **哪些范畴落在哪一级**是另一条独立的事，见「AB 公理的例子表」—— 那张表把 $\\mathbf{Ab}$、$\\mathbf{AbTop}$、$\\mathbf{AbCHaus}$、预层范畴、拓扑斯上的阿贝尔群、$\\mathrm{CondAb}$ 全部排了一遍。',
-        '⚠️ 这条只给**定义与名字**：AB 公理是一把尺子，用来量「一个范畴能做多少同调代数」。真正有用的是把它用在具体范畴上得到的结论（即上面两条）。'
-      ].join('\n\n'),
+      statement: "采用本库的 AB 公理编号：AB1 为预阿贝尔，AB2 为阿贝尔；AB3 为 AB2 且有所有小余极限；AB4 为 AB3 且任意小余积正合；AB5 为 AB4 且滤过余极限正合。带星号者取相应对偶。\n\nAB6 为 AB5 且有小积，并要求：对每个小指标集 $J$、各自的小滤过范畴 $I_j$ 及函子 $M_j:I_j\\to\\mathcal C$，自然映射\n\n$$\\varinjlim_{(i_j)_j\\in\\prod_j I_j}\\prod_{j\\in J}M_j(i_j)\\longrightarrow\\prod_{j\\in J}\\varinjlim_{i_j\\in I_j}M_j(i_j)$$\n\n是同构。",
+      notes: "AB6 不是说单个滤过余极限与任意积交换。各坐标可分别选择滤过指标；若把所有坐标限制到同一个指标的对角，则无限积的交换式一般失败，即使在 $\\mathbf{Ab}$ 中也是如此。见 `prop.ab6` 的证明和反例。\n\nGrothendieck 范畴满足 AB5 且有生成元，因而完备。凝聚态阿贝尔群在固定小景的意义下还满足 AB6 与 AB4*。",
       refs: ['Le Stum, Definition 5.2.5']
     },
     {
@@ -385,8 +361,8 @@ window.MG = window.MG || {};
       title: '凝聚态阿贝尔群的 AB 公理',
       regions: ['condensed'],
       tags: ['凝聚态', '同调代数', '正合'],
-      statement: '$\\mathrm{CondAb}$ 是**Grothendieck 范畴**，并且满足 **AB6** 与 **AB4\\***。',
-      notes: "推论：$\\mathrm{CondAb}$ 是**阿贝尔范畴**，并且（1）有生成元；（2）所有极限与余极限存在；（3）所有积与余积都**正合**；（4）**滤过余极限正合，且与积交换**。\n\n「是 Grothendieck 范畴」那一半其实对**任意**拓扑斯都成立（见「拓扑斯上的阿贝尔群是 Grothendieck 范畴」）；这里真正多出来的是 **AB6 与 AB4\\*** —— 一般拓扑斯上的阿贝尔群并不同时具备这两条。\n\n这一整段的好处是：$\\mathrm{CondAb}$ 上能照搬 $\\mathbf{Ab}$ 上那一套同调代数 —— 求导函子、长正合列、导出范畴，一样都不缺。",
+      statement: "在固定小凝聚态景（或固定适当基数的版本）下，$\\mathrm{CondAb}$ 是 Grothendieck 范畴，满足 AB6 与 AB4*。",
+      notes: "在固定小的 Stonean 测试景（或固定基数版本）下，逐点截面函子联合保守，且保所有小极限与余极限。故核、余核、比较态射以及积、余积和滤过余极限的正合性都可逐点检验。AB6 也逐点归约到 $\\mathbf{Ab}$，使用每个坐标独立的滤过指标，见 `prop.ab6`。自由凝聚态阿贝尔群对测试对象给出的代表函子构成一小族生成元，其余积为生成元。这里不把任意拓扑斯或跨宇宙的大范畴的生成元问题视为自动成立。",
       refs: ['Le Stum, Theorem 6.1.4', 'Le Stum, Corollary 6.1.5']
     },
 
@@ -402,7 +378,7 @@ window.MG = window.MG || {};
       statement: [
         '设 $F$ 是**自由紧 Hausdorff 空间**（更一般地，**Stonean 空间**）。则自由凝聚态阿贝尔群 $\\mathbb{Z}\\cdot F$ 是**有限表现**的**投射**凝聚态阿贝尔群。'
       ].join('\n'),
-      notes: "要证的等价形式是：函子 $M \\mapsto \\operatorname{Hom}_{\\mathbb{Z}}(\\mathbb{Z}\\cdot F, M) \\cong \\Gamma(F, M)$ 保满态射与滤过余极限。\n\n前半由「自由紧 Hausdorff 空间在 $\\mathrm{Cond}$ 里投射」给出，后半由截面函子的构造给出 —— 而截面函子实际上**保所有余极限**。",
+      notes: "自由凝聚态阿贝尔群的泛性质与 Yoneda 引理给出自然同构\n\n$$\\operatorname{Hom}_{\\mathbb{Z}}(\\mathbb{Z}\\cdot F,M)\\cong M(F).$$\n\n在 Stonean 测试景上，截面函子正合且保所有小余极限（见 `prop.condab-section` 的逐点构造）。因此上述普通 Hom 保满态射，给出投射性；它保滤过余极限，给出有限表现性。两者是不同判据，这里都来自评价函子的性质，不以自由阿贝尔对象已经投射作为前提。",
       refs: ['Le Stum, Lemma 6.1.6']
     },
 
@@ -451,33 +427,7 @@ window.MG = window.MG || {};
       sources: ['prop.fchaus-sheaf', 'prop.fchaus-pretopology', 'def.free-presentation'],
       target: 'thm.cond-equiv-fchaus',
       title: '$\\mathrm{Cond} \\simeq \\widehat{\\mathbf{FCHaus}}$',
-      proof: [
-        '**（限制）** 设 $X$ 是 $\\mathbf{CHaus}$ 上的层，把它限制到 $\\mathbf{FCHaus}$ 上。$\\mathbf{FCHaus}$ 上的覆盖更少（只有有限不交并），层的条件只会更容易满足，所以限制仍是层。∎',
-        '',
-        '**（延拓）** 设 $X$ 是 $\\mathbf{FCHaus}$ 上的层。对 $S \\in \\mathbf{CHaus}$ 定义',
-        '',
-        '$$X(S) := \\varinjlim_{F \\to S} X(F)$$',
-        '',
-        '指标跑在「自由紧 Hausdorff 空间到 $S$ 的映射」上（按加细取滤过余极限）。',
-        '',
-        '**这就是层的粘合。** 由 $\\mathbf{CHaus}$ 里每个对象都有自由表示 $\\beta S^{\\mathrm{disc}} \\twoheadrightarrow S$，取 $R := \\beta S^{\\mathrm{disc}} \\times_{S} \\beta S^{\\mathrm{disc}}$ 与满射 $\\beta R \\to R$，则',
-        '',
-        '$$X(S) \\;=\\; \\varprojlim_{F \\to S} X(F) \\;\\cong\\; \\ker\\bigl(X(\\beta S^{\\mathrm{disc}}) \\rightrightarrows X(\\beta R)\\bigr) \\;=\\; \\{\\, x : X(p_{1})(x) = X(p_{2})(x) \\,\\}$$',
-        '',
-        '正是「相容的一族截面」。',
-        '',
-        '**反过来赋值。** 给定右边的一个 $x$ 与一个映射 $f : F\'\' \\to S$（$F\'\'$ 自由），由自由性 $f$ 可以提升为 $\\widetilde{f} : F\'\' \\to F$（$F \\twoheadrightarrow S$ 是那个自由表示），定义',
-        '',
-        '$$x_{f} := X(\\widetilde{f})(x) \\in X(F\'\')$$',
-        '',
-        '**提升的选取无关紧要。** 若 $\\widetilde{f}_{1}, \\widetilde{f}_{2}$ 是两个提升，则 $(\\widetilde{f}_{1}, \\widetilde{f}_{2}) : F\'\' \\to F \\times_{S} F$ 分解为 $p \\circ f\'$（因为 $F\' \\twoheadrightarrow F \\times_{S} F$ 满而 $F\'\'$ 自由），于是',
-        '',
-        '$$X(\\widetilde{f}_{1})(x) = X(f\')\\bigl(X(p_{1})(x)\\bigr) = X(f\')\\bigl(X(p_{2})(x)\\bigr) = X(\\widetilde{f}_{2})(x)$$',
-        '',
-        '所以 $(x_{f})_{f}$ 良定义，即有一族相容截面，$\\varphi(x) \\in X(S)$。两个方向互逆，于是 $\\mathbf{FCHaus}$ 上的层与 $\\mathbf{CHaus}$ 上的层是同一个范畴。∎',
-        '',
-        '又由「$\\mathbf{FCHaus}$ 上的层 $\\iff$ 保有限积」，$\\mathrm{Cond}$ 也可以等价地定义为「$\\mathbf{FCHaus}$ 上保有限积的预层」。∎'
-      ].join('\n'),
+      proof: "使用层的比较引理（稠密满子景版本）。自由紧 Hausdorff 空间的满子范畴带诱导拓扑，每个紧 Hausdorff 空间都有来自自由对象的满射覆盖。覆盖的拉回以及覆盖之间的相容关系都可再由自由对象覆盖，故满子景是稠密的，满足比较引理的假设。限制函子因此给出层范畴等价。具体地，选自由满射 $P\\to S$ 与 $Q\\to P\\times_S P$，延拓值是两条投影诱导的 $X(P)\\rightrightarrows X(Q)$ 的等化子；它不是沿自由表示取滤过余极限。对于 Stonean 满子景也应用相同的比较引理。此证明调用一般景比较引理作为标准外部定理。",
       note: '换到 $\\mathbf{FCHaus}$ 上的好处是：那里的满射**都有截面**，于是「层」退化成最朴素的一条 —— **保有限积**。这是凝聚态数学里最常用的工作定义。'
     },
 

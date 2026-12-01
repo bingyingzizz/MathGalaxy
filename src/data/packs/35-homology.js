@@ -76,11 +76,7 @@ window.MG = window.MG || {};
         '',
         '等价地：预阿贝尔范畴是「所有有限极限与所有有限余极限都存在」的加法范畴。'
       ].join('\n'),
-      notes: [
-        '核与余核都存在，就可以谈「正合列」；但预阿贝尔**不**保证「余像 $\\to$ 像」是同构 —— 这正是预阿贝尔与阿贝尔的分界。',
-        '例：$\\mathbf{PreAb}$（预阿贝尔群范畴）、带滤过的向量空间范畴是预阿贝尔但非阿贝尔。',
-        '加上四条等价条件中的任意一条（每个单态射正则、像分解唯一、$\\ker(\\operatorname{coker} f) \\cong \\operatorname{coker}(\\ker f)$ 等）就得到阿贝尔范畴，见 `def.abelian-category`。'
-      ].join('\n\n'),
+      notes: "核与余核都存在，故可以定义正合性。预阿贝尔性不保证典范比较态射 $\\operatorname{coim} f\\to\\operatorname{im} f$ 是同构；这正是与阿贝尔范畴的分界。例：Hausdorff 拓扑阿贝尔群范畴有核与余核（余核取闭包后的商），但离散实数群到通常实数群的恒等映射是单满而非同构。",
       refs: ['Le Stum, An introduction to condensed mathematics, §5.2']
     },
     {
@@ -91,33 +87,8 @@ window.MG = window.MG || {};
       title: '阿贝尔范畴',
       regions: ['homology'],
       tags: ['同调代数', '阿贝尔范畴'],
-      statement: [
-        '**阿贝尔范畴**是满足下列**等价**条件之一的**预阿贝尔范畴**（预加法、加法、预阿贝尔的定义见 `def.pre-additive-category`、`def.additive-category`、`def.pre-abelian-category`）：',
-        '',
-        '1. 每个单态射都是正则的（对偶地每个满态射都是正则的）；',
-        '2. 若 $i : N \\rightarrowtail M$ 是单态射，则 $N \\cong \\ker\\bigl(M \\twoheadrightarrow \\operatorname{coker}(i)\\bigr)$（对偶同理）；',
-        '3. 每个态射都能（在相差一个同构的意义下**唯一**地）分解成满态射接单态射；',
-        '4. 对每个 $f : M \\to N$ 有 $\\ker\\bigl(N \\to \\operatorname{coker} f\\bigr) \\cong \\operatorname{coker}\\bigl(\\ker f \\to M\\bigr)$。'
-      ].join('\n'),
-      notes: [
-        '在阿贝尔范畴里，人们习惯说**单射 / 满射**而不说单态射 / 满态射 —— 因为第 1 条保证了「正则的」与「可消的」是一回事。',
-        '例：$A\\text{-}\\mathbf{Mod}$ 是阿贝尔范畴；拓扑斯上的 $\\mathbf{Ab}(\\mathcal{T})$ 也是；$\\mathbf{AbCHaus}$ 也是。',
-        '而 $\\mathbf{AbTop}$ **不是**（$\\mathbb{Z}^{\\mathrm{disc}} \\to \\mathbb{Z}^{\\mathrm{coarse}}$ 这个恒等映射不严格），$\\mathbf{AbHaus}$ 也不是。',
-        '阿贝尔范畴是整套同调代数的**工作环境**：有核有余核，「正合列」才说得出口；而加法范畴只提供零对象与直和这两样加法结构，还不足以谈「像」。',
-        '**四条里哪条是“真公理”、哪条是它的推论**（阿贝尔范畴的这组等价常被并列，其实第 4 条最弱也最像“公理”，前三条各有代价）：\n' +
-        '\n' +
-        '- (1) $\\implies$ (2)：**一次取核 + 余核的图追踪**。$i : N \\rightarrowtail M$ 把 $N$ 等同到 $\\ker(M \\to \\operatorname{coker} i)$；这一步用「单态射 = 自身的核」这一条预阿贝尔性质，**不用加法结构之外的额外假设**。\n' +
-        '- (2) $\\implies$ (1)：**反向几乎免费**（$N$ 同构于余核的核 就是说 $i$ 是某个态的核，即正则）。\n' +
-        '- (1) $\\iff$ (3)：**这一步要「有核有余核」**（即预阿贝尔）。$f = M \\to N$ 分解成 $M \\twoheadrightarrow \\operatorname{im} f \\rightarrowtail N$；「满射段正则」正是 (1)。⚠️ 唯一性在**只差一个同构**的意义下成立 —— 「唯一」这个词在这里是本质的：分解不是严格的，因为同一个像可以有不同的代表。\n' +
-        '- (1) $\\iff$ (4)：**这是最“代数”的一条**（Abel 的原始形式）：$\\ker(N \\to \\operatorname{coker} f) \\cong \\operatorname{coker}(\\ker f \\to M)$。它等价于「第一同构定理在范畴里成立」，需要**核与余核都存在**且**单/满态射的正则性**。\n' +
-        '\n' +
-        '⚠️ **预阿贝尔 $\\ne$ 阿贝尔的关键**：预阿贝尔只要求核与余核存在；(1)–(4) 里任何一条都可以**失败**。最标准的反例是 $\\mathbf{PreAb}$（预阿贝尔群范畴）或「带滤过的向量空间」范畴 —— 里面有满态射不是余核、单态射不是核的情形。所以**阿贝尔 = 预阿贝尔 + （任一上述等价条件）**，这个“加一条”不能省。\n' +
-        '\n' +
-        '⚠️ **另两处易错**：\n' +
-        '- 「加法范畴」的定义里「所有直和」与「所有有限积」等价，但**要预加法**为前提（一般范畴里有限积与有限余积不必重合）。\n' +
-        '- 「有所有有限极限与余极限」是 (2) 那一行的说法，它**不**蕴含阿贝尔性（例如 $\\mathbf{Set}$ 有有限极限与余积，却远非阿贝尔）—— 差别正在「不交、万有、有效」这些附加条件。',
-        '📌 **实践里怎么用**：最常验证的是 (3)。一旦每个映射都有「满射接单射」的像分解，就可以定义正合列、作蛇引理、取导出函子 —— 同调代数整套机器从这里开动。'
-      ].join('\n\n'),
+      statement: "**阿贝尔范畴**是满足下列等价条件之一的预阿贝尔范畴：\n\n1. 每个单态射都是核，每个满态射都是余核（即两类态射都是正则的）。\n2. 对每个单态射 $i$，它是自身余核的核；对每个满态射 $e$，它是自身核的余核。\n3. 对每个态射 $f$，典范比较态射 $\\operatorname{coim} f\\to\\operatorname{im} f$ 是同构，其中 $\\operatorname{coim} f=\\operatorname{coker}(\\ker f)$，$\\operatorname{im} f=\\ker(\\operatorname{coker} f)$。",
+      notes: "核必为自身余核的核（由核和余核的泛性质），余核的对偶结论亦然，故 (1) 与 (2) 等价。若 (3) 成立，对单态射有零核，故余像就是定义域，比较同构使该单态射成为自身余核的核；对满态射对偶地成立。\n\n反之，设 (1) 成立。将 $f:A\\to B$ 写为 $f=ig$，其中 $i:I\\to B$ 是余核的核。令 $h:H\\to I$ 是 $g$ 的余核的核，则 $g$ 经 $h$ 分解，复合 $ih$ 是单态射，因 (1) 是某个态射 $r$ 的核。由 $rf=0$，$r$ 经 $\\operatorname{coker} f$ 分解，故 $ri=0$。于是 $i$ 经 $ih$ 分解，由 $i$ 单性知 $h$ 是同构。因此 $\\operatorname{coker}g=0$，$g$ 是满态射。按 (1)，$g$ 是自身核的余核，而 $\\ker g=\\ker f$，故 $\\operatorname{coim} f\\to I$ 是同构。这就是 (3)。\n\n由此得到满态射接单态射的分解，在唯一的相容同构意义下唯一：若 $f=me$ 且 $e$ 满、$m$ 单，则 $e$ 是 $\\ker f$ 的余核，故中间对象由余核的泛性质唯一确定。\n\n例：$A\\text{-}\\mathbf{Mod}$、Grothendieck 拓扑斯上的阿贝尔群、紧 Hausdorff 阿贝尔群范畴（由 Pontryagin 对偶反等价于 $\\mathbf{Ab}$）。反例：Hausdorff 拓扑阿贝尔群范畴中，同一群 $\\mathbb{R}$ 从离散拓扑到通常拓扑的恒等映射：它连续、双射，却非同构。预阿贝尔范畴已经可以定义正合性；阿贝尔性保证典范余像与像一致。",
       refs: ['Le Stum, An introduction to condensed mathematics, §5.1–5.2']
     },
 

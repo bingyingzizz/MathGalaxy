@@ -163,7 +163,7 @@ window.MG = window.MG || {};
         '',
         '收敛。'
       ].join('\n'),
-      notes: '⭐ 绝对收敛是这一包的分水岭：**绝对收敛的级数可以被当作有限和来对待** —— 可以任意换序（重排不变）、可以逐项相乘（Cauchy 乘积）、可以任意加括号。\n\n条件收敛的级数这些性质**全部失效**。\n\n⭐ 它把一般项级数的问题**归约成正项级数**：一旦验证了 $\\sum |a_n|$ 收敛，就可以动用比较、Kummer、根值、积分、凝聚这一整族判据。\n\n⚠ 反过来的蕴含不成立（见「条件收敛」），而且「绝对收敛」这个名字容易误导：它不是「更强的收敛」，而是「加上符号无关性之后的收敛」。',
+      notes: "⭐ 绝对收敛是这一包的分水岭：**绝对收敛的级数可以被当作有限和来对待** —— 可以任意换序（重排不变）、可以逐项相乘（Cauchy 乘积）、可以任意加括号。\n\n条件收敛级数一般不能任意重排，Cauchy 乘积也不保证收敛。但任何收敛级数按原顺序分成非空有限连续块后仍收敛到原和，因为分组部分和是原部分和的子列。\n\n⭐ 它把一般项级数的问题**归约成正项级数**：一旦验证了 $\\sum |a_n|$ 收敛，就可以动用比较、Kummer、根值、积分、凝聚这一整族判据。\n\n⚠ 绝对收敛蕴含收敛，所以它是比普通收敛更强的条件；反过来不成立（见「条件收敛」）。它额外保证的是与符号、求和顺序无关的稳定性。",
       refs: ['Rudin, Principles of Mathematical Analysis, Ch. 3']
     },
     {
@@ -294,13 +294,7 @@ window.MG = window.MG || {};
         '2. $R<1$ 时 $\\sum a_n$ 发散；',
         '3. $R=1$ 时判别法失效。'
       ].join('\n'),
-      notes: [
-        '**与 Kummer 判别法的关系**：在 Kummer 判别法中取 $c_n=n$，则',
-        '$$K_n=c_n\\frac{a_n}{a_{n+1}}-c_{n+1}=n\\frac{a_n}{a_{n+1}}-(n+1)=n\\Bigl(\\frac{a_n}{a_{n+1}}-1\\Bigr)-1\\to R-1 .$$',
-        '$R>1$ 时 $K_n\\ge\\delta>0$，且 $\\sum 1/c_n=\\sum 1/n$ 发散，故收敛；$R<1$ 时 $K_n\\le-\\delta$，故发散（见 `thm.kummer`）。',
-        '**$R=1$ 的两个例子**：$\\sum 1/n$ 有 $R=1$ 且发散；$\\sum 1/n^2$ 有 $n\\bigl(((n+1)/n)^2-1\\bigr)=2+1/n\\to2$，即 $R=2$，收敛。',
-        '📌 比值判别法失效（$q=1$）时可用 Raabe；Raabe 仍失效时用 Bertrand 或 Gauss（`thm.bertrand-test`、`thm.gauss-test`）。'
-      ].join('\n\n'),
+      notes: "**与 Kummer 判别法的关系**：在 Kummer 判别法中取 $c_n=n$，则\n\n$$K_n=c_n\\frac{a_n}{a_{n+1}}-c_{n+1}=n\\frac{a_n}{a_{n+1}}-(n+1)=n\\Bigl(\\frac{a_n}{a_{n+1}}-1\\Bigr)-1\\to R-1 .$$\n\n$R>1$ 时 $K_n\\ge\\delta>0$，且 $\\sum 1/c_n=\\sum 1/n$ 发散，故收敛；$R<1$ 时 $K_n\\le-\\delta$，故发散（见 `thm.kummer`）。\n\n**$R=1$ 的两个例子**：$\\sum 1/n$ 有 $R=1$ 且发散；$\\sum_{n\\ge2}1/(n(\\log n)^2)$ 由积分判别收敛，且 $n(a_n/a_{n+1}-1)\\to1$（因为 $\\log(n+1)/\\log n=1+O(1/(n\\log n))$）。\n\n📌 比值判别法失效（$q=1$）时可用 Raabe；Raabe 仍失效时用 Bertrand 或 Gauss（`thm.bertrand-test`、`thm.gauss-test`）。",
       refs: ['Knopp, Theory and Application of Infinite Series', 'Rudin, Principles of Mathematical Analysis, Ch. 3']
     },
     {
@@ -678,13 +672,7 @@ window.MG = window.MG || {};
       sources: ['thm.kummer'],
       target: 'thm.raabe-test',
       title: 'Raabe 判别法：Kummer 取 $c_n=n$',
-      proof: [
-        '在 Kummer 判别法中取 $c_n=n$。则',
-        '$$K_n=n\\frac{a_n}{a_{n+1}}-(n+1)=n\\Bigl(\\frac{a_n}{a_{n+1}}-1\\Bigr)-1\\to R-1 .$$',
-        '$R>1$：$\\liminf K_n=R-1>0$，由收敛支得收敛；且 $\\sum1/c_n=\\sum1/n$ 发散，符合 Kummer 的假设（收敛支只需要 $c_n>0$，此处仍可用）。',
-        '$R<1$：$K_n\\to R-1<0$，最终 $K_n\\le0$；$\\sum1/n$ 发散，由发散支得发散。',
-        '$R=1$：$\\sum1/n$ 与 $\\sum1/n^2$ 都给出 $R=1$（前者收敛性相反），故无结论。$\\blacksquare$'
-      ].join('\n')
+      proof: "在 Kummer 判别法中取 $c_n=n$。则\n$$K_n=n\\frac{a_n}{a_{n+1}}-(n+1)=n\\Bigl(\\frac{a_n}{a_{n+1}}-1\\Bigr)-1\\to R-1 .$$\n$R>1$：$\\liminf K_n=R-1>0$，由收敛支得收敛；且 $\\sum1/c_n=\\sum1/n$ 发散，符合 Kummer 的假设（收敛支只需要 $c_n>0$，此处仍可用）。\n$R<1$：$K_n\\to R-1<0$，最终 $K_n\\le0$；$\\sum1/n$ 发散，由发散支得发散。\n$R=1$：调和级数发散；$\\sum_{n\\ge2}1/(n(\\log n)^2)$ 由积分判别收敛，且两者均有 $R=1$。后一例可由 $\\log(n+1)/\\log n=1+O(1/(n\\log n))$ 验证。故无结论。$\\blacksquare$"
     },
     {
       id: 'imp.kummer-gauss',

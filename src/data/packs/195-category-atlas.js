@@ -326,7 +326,7 @@ window.MG = window.MG || {};
         strength: 'strong',
         sources: ['def.limit', 'def.product', 'def.equalizer', 'def.final-initial', 'def.fibered-product', 'def.monoid', 'def.group', 'def.ring', 'def.category-of-sets', 'def.group-action', 'def.module', 'def.algebra-over-ring'],
         target: 'prop.algebra-categories-limits',
-        proof: '**构造。** 设 $F:J\\to\\mathcal C$ 是小图。把每个 $F(j)$ 忘成底层集合，在 $\\mathbf{Set}$ 中取极限 $L=\\varprojlim F$，即 $L=\\{(x_j)\\in\\prod_j F(j): F(u)(x_j)=x_k\\ \\text{对每条 }u:j\\to k\\}$。逐项验证：\n\n- **终对象**：单点集带唯一结构（平凡群/零环/零模/单点空间），从任何对象有唯一态射。\n- **积**：$\\prod_i A_i$ 按逐点运算/逐点拓扑，投影为态射，满足泛性质。\n- **等化子**：$\\{a\\in A: f(a)=g(a)\\}$ 带上子结构，包含映射等化 $f,g$。\n- **拉回**：$\\{(a,b)\\in A\\times B: f(a)=g(b)\\}$，两条投影与交换方块给出泛性质。\n\n**遗忘函子保极限**：上述构造的底层集合恰是 $\\mathbf{Set}$ 中的极限，故 $U$ 把 $\\mathcal C$ 的极限送到 $\\mathbf{Set}$ 的极限；$\\mathbf{Top}$ 的情形把拓扑取为子空间/积拓扑即可。**完备性**：小积 + 等化子生成所有小极限（标准极限定理）。∎',
+        proof: "设 $D:J\\to\\mathcal C$ 是小图。令 $L=\\{(x_j)\\in\\prod_j U D(j):UD(u)(x_j)=x_k\\quad (u:j\\to k)\\}$，为集合极限。代数情形按坐标定义运算；各箭头保运算，故相容族对所有运算封闭，等式公理逐坐标成立（空积取单点结构，零代数获准）。任一相容锥的唯一集合映射到 $L$ 保运算，因为每个坐标都保运算。唯一性也由各投影联合单性给出。对 $\\mathbf{Top}$，在 $L$ 上取积的子空间拓扑，亦即投影的初始拓扑；映射到 $L$ 连续当且仅当各坐标连续。故集合极限提升为范畴极限。若另一相容结构也给出极限，唯一的相容同构在集合层面是恒等映射，故结构相同。",
         note: '逐项构造 + 遗忘函子保极限；证明中对每个具体范畴只需核对结构在极限上封闭。'
       },
       {

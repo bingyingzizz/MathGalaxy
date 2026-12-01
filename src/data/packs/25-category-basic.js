@@ -267,12 +267,7 @@ window.MG = window.MG || {};
         "**拓扑空间范畴** $\\mathbf{Top}$：对象是拓扑空间，态射是连续映射，复合是映射复合，单位是恒等映射。",
         "积取积拓扑，终对象是单点空间；等化子取子空间拓扑，拉回取纤维积。余积取不交并拓扑（始对象是空空间），余等化子取商拓扑，推出取粘合。"
       ].join('\n'),
-      notes: [
-        "**完备且余完备**：上述构造逐项给出小极限与小余极限。",
-        "**遗忘函子** $\\mathbf{Top}\\to\\mathbf{Set}$ 保所有极限与余极限，但它忠实而不满：不是每个函数都连续。",
-        "**不是加性范畴**：$\\hom(X,Y)$ 一般没有群结构；开映射也不是态射（态射只要求连续）。",
-        "**不是笛卡尔闭**：指数拓扑使求值连续的条件太强；紧生成弱 Hausdorff 空间（CGWH）才是笛卡尔闭的，见 `prop.cg-cartesian-closed`。"
-      ].join('\n\n'),
+      notes: "**完备且余完备**：上述构造给出所有小极限与小余极限。\n\n遗忘函子 $\\mathbf{Top}\\to\\mathbf{Set}$ 保所有极限与余极限，且忠实而不满。\n\n**不是加性范畴**：$\\hom(X,Y)$ 一般没有自然的阿贝尔群结构。态射是连续映射，不要求是开映射。\n\n**不是笛卡尔闭**：$\\mathbf{Top}$ 中指数对象并非总存在。紧生成弱 Hausdorff 空间范畴（CGWH）是笛卡尔闭的，见 `prop.cg-cartesian-closed`。",
       refs: ["Mac Lane, Categories for the Working Mathematician, Ch. I, II"]
     }
     ,
@@ -332,23 +327,8 @@ window.MG = window.MG || {};
       title: '遗忘函子',
       regions: ['category'],
       tags: ['范畴论', '函子', '具体范畴'],
-      statement: [
-        '**遗忘函子**是把结构「忘掉」一部分、只保留底层数据的函子：对象上 $(X,\\text{structure})\\mapsto X$，态射上保持同一个底层映射。',
-        '',
-        '典型例子：',
-        '',
-        '- $\\mathbf{Top}\\to\\mathbf{Set}$：忘掉开集，只留底层集合与函数；',
-        '- $\\mathbf{Grp}\\to\\mathbf{Set}$：忘掉群运算与单位元；',
-        '- $\\mathbf{Vect}_K\\to\\mathbf{Set}$：忘掉加法与数乘；',
-        '- $\\mathbf{Vect}_K\\to\\mathbf{Ab}$：忘掉 $K$-数乘，只留加法群。',
-        '',
-        '严格说，遗忘函子不是单一函子，而是一类**具体范畴**（带忠实函子到 $\\mathbf{Set}$ 的范畴）到 $\\mathbf{Set}$ 的标准函子。'
-      ].join('\n'),
-      notes: [
-        '**忠实但通常不满**：底层映射相同不保证保持结构；$\\mathbf{Top}\\to\\mathbf{Set}$、$\\mathbf{Ab}\\to\\mathbf{Set}$ 都忠实而不满。',
-        '**左伴随是自由构造**：自由群、自由向量空间分别是相应遗忘函子的左伴随；$\\mathbf{Top}\\to\\mathbf{Set}$ 的左伴随是**密着拓扑**（indiscrete，只含 $\\emptyset$ 与全集），右伴随才是**离散拓扑** —— 两侧方向不能对调。',
-        '**极限与余极限**：代数类遗忘函子（$\\mathbf{Mon}$、$\\mathbf{Gr}$、$\\mathbf{Ab}$、$A\\text{-}\\mathbf{Mod}$ 等）保所有极限（逐点构造），但一般不保余极限；拓扑类行为不同 —— $\\mathbf{Top}\\to\\mathbf{Set}$ 反而保所有余极限（商拓扑逐点拼出）。所以「保不保」要按具体范畴看，不能一概而论。',
-      ].join('\n\n'),
+      statement: "**遗忘函子**通常指忘掉对象的部分结构、保留相应底层数据的函子。下列例子在态射上保留底层映射：\n\n- $\\mathbf{Top}\\to\\mathbf{Set}$：忘掉拓扑；\n- $\\mathbf{Grp}\\to\\mathbf{Set}$：忘掉群运算与单位元；\n- $\\mathbf{Vect}_K\\to\\mathbf{Set}$：忘掉加法与数乘；\n- $\\mathbf{Vect}_K\\to\\mathbf{Ab}$：忘掉数乘，保留加法群。\n\n遗忘函子不是一个统一规定的单一函子。特别地，$\\mathbf{Set}$ 上的具体范畴带有一个到 $\\mathbf{Set}$ 的忠实函子。",
+      notes: "**忠实但通常不满**：底层映射未必保持结构。$\\mathbf{Top}\\to\\mathbf{Set}$、$\\mathbf{Ab}\\to\\mathbf{Set}$ 都忠实而不满。\n\n自由群、自由向量空间分别给出相应遗忘函子的左伴随。对于 $U:\\mathbf{Top}\\to\\mathbf{Set}$，令 $D$ 赋予离散拓扑，$I$ 赋予密着拓扑，则 $D\\dashv U\\dashv I$：从离散空间出发的映射与到密着空间的映射总是连续的。\n\n上述代数类遗忘函子到集合保极限，但一般不保余极限。$U$ 同时是右伴随与左伴随，因此既保极限又保余极限。",
       refs: ['Mac Lane, Categories for the Working Mathematician, Ch. IV', 'Riehl, Category Theory in Context, Section 1.2']
     }
 

@@ -176,19 +176,8 @@ window.MG = window.MG || {};
       title: '$K$-有界正合与 $K$-有界零调',
       regions: ['condensed', 'homology'],
       tags: ['凝聚态数学', 'Banach', '正合列', '定量'],
-      statement: [
-        '设 $M^{\\bullet}$ 是**半范数阿贝尔群**的复形，$K \\in \\mathbb{R}$。称 $M^{\\bullet}$ 在 $M^{n}$ 处 **$K$-有界正合**，如果',
-        '',
-        '$$\\forall s \\in M^{n},\\ \\forall \\varepsilon > 0,\\ \\exists s\' \\in M^{n+1} :\\quad \\|s - d^{n+1}s\'\\| \\le K\\,\\|d^{n}s\\| + \\varepsilon.$$',
-        '',
-        '若 $M^{\\bullet}$ 在每个 $M^{n}$ 处都 $K$-有界正合，则称它 **$K$-有界零调**。'
-      ].join('\n'),
-      notes: [
-        '**和普通正合差在哪。** 普通正合只说「每个闭链都是上一边的边界」（存在性）。$K$-有界正合不但要求存在原像 $s\'$，还要求这个原像**可以被控制住**：误差不超过 $K\\|ds\\|$，再多给一个任意的 $\\varepsilon$。',
-        '**为什么非要这么强。** 在 Banach / 半范数语境里，「闭链是不是边界」这种纯存在性问题**不够用** —— 因为取极限的时候，误差会累积。$K$-有界正合给出的是**可数控制**，让后续构造（几何级数式的 Cauchy 列）能收敛。',
-        '**$\\varepsilon$ 项是干嘛的**：所有范数比较都会留一点余量，好让「$\\le$」在取极限后仍然成立。实践上 $\\varepsilon$ 可以随便小。',
-        '⭐ 这条是本节所有定理的**公共语言**：把「正合」这个定性条件换成带常数 $K$ 的定量条件，再证明「定量 $\\implies$ 定性」。'
-      ].join('\n\n'),
+      statement: "设 $M^{\\bullet}$ 是半范数阿贝尔群的复形，微分 $d^n:M^n\\to M^{n-1}$ 为有界群同态，$K\\ge0$。称复形在 $M^n$ 处 $K$-有界正合，若\n\n$$\\forall s\\in M^n,\\ \\forall\\varepsilon>0,\\ \\exists s'\\in M^{n+1}:\\quad\\|s-d^{n+1}s'\\|\\le K\\|d^ns\\|+\\varepsilon.$$\n\n若每处均成立，则称其 $K$-有界零调。",
+      notes: "条件等价于 $\\operatorname{dist}(s,\\operatorname{im}d^{n+1})\\le K\\|d^ns\\|$。它控制的是到边界子群的距离，不是原像的范数。对闭链只能推出它属于边界的闭包；若值域闭且空间 Hausdorff，才直接推出通常正合性。",
       refs: ['Le Stum, Definition 8.2.1']
     },
 
@@ -200,10 +189,8 @@ window.MG = window.MG || {};
       title: '$K$-有界正合 $\\iff$ 完备化后 $K$-有界正合',
       regions: ['condensed', 'homology'],
       tags: ['凝聚态数学', 'Banach', '完备化', 'K-有界'],
-      statement: [
-        '设 $M^{\\bullet}$ 是半范数阿贝尔群复形，$\\widehat{M}^{\\bullet}$ 是它的 Banach 化（Hausdorff 化后再完备化）。\n\n则 $M^{\\bullet}$ 在 $M^{n}$ 处 $K$-有界正合 $\\iff$ $\\widehat{M}^{\\bullet}$ 在 $\\widehat{M}^{n}$ 处 $K$-有界正合。'
-      ].join('\n'),
-      notes: "**作用**：这条把「半范数」的一般情形**归结为 Banach 情形**。于是后面只要在 Banach 层面上证定理，一般情形自动跟着走。\n\n**为什么成立**。\n\n完备化把 $M^{n}$ 嵌成一个**稠密**子空间，而 $K$-有界正合只用到范数不等式与「任取 $\\varepsilon > 0$」—— 这类条件在取稠密子空间时**两边都保持**：稠密性保证能在 $M^{n}$ 里找到足够好的逼近，而完备空间的极限点又能落回 $\\widehat{M}^{\\bullet}$。",
+      statement: "设 $M^{\\bullet}$ 是有界微分的半范数阿贝尔群复形，$K\\ge0$，$\\widehat M^{\\bullet}$ 是逐项 Hausdorff 化再完备化、微分连续延拓所得的复形。则在 $M^n$ 处 $K$-有界正合，当且仅当在 $\\widehat M^n$ 处 $K$-有界正合。",
+      notes: "有界微分将零半范数子群映入零半范数子群，故可先取 Hausdorff 商，且不等式的两边均不变。之后原群保范稠密嵌入完备化；微分有唯一的有界延拓，复形恒等式由稠密性保留。两方向的误差估计见证明边。结论只涉及 $K$-有界正合，不声称普通正合性在完备化下保持或反映。",
       refs: ['Le Stum, Lemma 8.2.2']
     },
 

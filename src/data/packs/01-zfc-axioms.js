@@ -126,14 +126,7 @@ window.MG = window.MG || {};
       title: '无穷公理',
       regions: ['set-theory'],
       tags: ['ZFC', '归纳集', '自然数'],
-      statement: [
-        '存在一个「归纳集」——含有 $\\emptyset$ 且对后继封闭的集合：',
-        '',
-        '$$\\exists I [ \\emptyset \\in I \\wedge  \\forall x ( x \\in I \\to x \\cup \\{ x \\} \\in I ) ]$$',
-        '',
-        '$\\emptyset \\in I$ 这一项**不能省**：$I = \\omega \\setminus \\{0\\}$ 非空、对后继封闭（$x \\ne 0 \\implies S(x) \\ne 0$），却不含 $\\emptyset$ —— 「非空 + 对后继封闭」推不出 $\\emptyset \\in I$。（$\\emptyset$ 是原始对象，见「空集」。）',
-        '这条公理宣告了无穷集合的存在，是从中构造自然数集 $\\omega$ 的唯一来源。'
-      ].join('\n'),
+      statement: "存在一个「归纳集」——含有 $\\emptyset$ 且对后继封闭的集合：\n\n$$\\exists I [ \\emptyset \\in I \\wedge  \\forall x ( x \\in I \\to x \\cup \\{ x \\} \\in I ) ]$$\n\n$\\emptyset \\in I$ 这一项**不能省**：$I = \\omega \\setminus \\{0\\}$ 非空、对后继封闭（$x \\ne 0 \\implies S(x) \\ne 0$），却不含 $\\emptyset$ —— 「非空 + 对后继封闭」推不出 $\\emptyset \\in I$。这个例子在已知 $\\omega$ 存在的背景下说明两个条件有区别，不是公理独立性的证明。\n这条公理宣告了无穷集合的存在，是从中构造自然数集 $\\omega$ 的唯一来源。",
       notes: '没有它，$V_\\omega$ 就是一个模型，所有集合都有限，算术只能在有界范围内进行。\n\n记号方面：$x \\cup \\{x\\}$ 由配对公理与并集公理写出来，它们与这条公理、以及 $\\emptyset$，都在同一层地基上 —— 地基内部的相互引用不画成依赖边。',
       refs: ['Kunen, Set Theory, I.5']
     },

@@ -23,12 +23,8 @@ window.MG = window.MG || {};
       title: '$\\operatorname{Ext}^{n}(M, N)(S) \\cong \\operatorname{Ext}^{n}(M \\cdot S,\\ N)$',
       regions: ['condensed', 'homology'],
       tags: ['凝聚态数学', 'Ext', 'Stonean', '投射对象'],
-      statement: [
-        '设 $M, N$ 是凝聚态阿贝尔群，$S$ 是 **Stonean 空间**。记 $M \\cdot S := M \\otimes_{\\mathbb{Z}} \\mathbb{Z}[S]$。则对一切 $n \\ge 0$',
-        '',
-        '$$\\operatorname{Ext}^{n}_{\\mathbb{Z}}(M, N)(S) \\cong \\operatorname{Ext}^{n}_{\\mathbb{Z}}(M \\cdot S,\\ N).$$'
-      ].join('\n'),
-      notes: "**在做什么。** 左边是「Ext 层在 $S$ 上的截面」，右边是「把一个普通 Ext 算出来」。这条把**层的** Ext 换成了**单次**的 Ext —— 于是「算 Ext 层」这件事变成「算一个具体的导出 Hom」。\n\n**为什么 Stonean 可以。** Stonean 空间 $S$ 上，$\\mathbb{Z}[S]$ 是**投射**的，于是 $\\operatorname{Hom}_{\\mathbb{Z}}(\\mathbb{Z}[S], -)$ 正合。把这个正合函子搬到自然同构\n\n\n\n$$\\operatorname{Hom}_{\\mathbb{Z}}(M \\cdot S,\\ N) \\cong \\operatorname{Hom}_{\\mathbb{Z}}\\bigl(\\mathbb{Z}[S],\\ \\operatorname{Hom}_{\\mathbb{Z}}(M, N)\\bigr)$$\n\n\n\n两边，就得到了结论：右边是「内 Hom 的截面」，左边是「先张量再 Hom」。\n\n⚠️ 关键前提是 **Stonean**（极不连通），不是一般的紧 Hausdorff —— 极不连通性正是 $\\mathbb{Z}[S]$ 投射的来源。\n\n⭐ 这条是下面谱序列的**接线口**：Breen–Deligne 分解把 Ext 展开成若干「自由对象」，而每一项的 Ext 恰好可以用这条把层的计算搬回普通计算。",
+      statement: "设 $M,N$ 是凝聚态阿贝尔群，$S$ 是 Stonean 空间，$M\\cdot S:=M\\otimes_{\\mathbb{Z}}\\mathbb{Z}[S]$，其中 $\\mathbb{Z}[S]$ 是自由凝聚态阿贝尔群。记 $\\underline{\\operatorname{Ext}}^n$ 为内 Hom 关于第二变量的右导出函子，$\\operatorname{Ext}^n$ 为普通 Hom 的右导出函子。则对 $n\\ge0$ 有自然同构\n\n$$\\underline{\\operatorname{Ext}}^n_{\\mathbb{Z}}(M,N)(S)\\cong\\operatorname{Ext}^n_{\\mathbb{Z}}(M\\cdot S,N).$$",
+      notes: "在本节，带参数 $S$ 的 Ext 截面指内 Ext 的截面，普通 Ext 则是阿贝尔群。设 $N\\to I^\\bullet$ 为内射消解。Stonean 截面函子正合；自由对象的泛性质与闭张量结构给出逐项自然同构\n\n$$\\underline{\\operatorname{Hom}}_{\\mathbb{Z}}(M,I^q)(S)\\cong\\operatorname{Hom}_{\\mathbb{Z}}(M\\otimes_{\\mathbb{Z}}\\mathbb{Z}[S],I^q).$$\n\n取复形上同调并用截面的正合性，即得结论。不需要假设 $M$ 平坦，也不需要内 Hom 将内射对象送到内射对象。",
       refs: ['Le Stum, Lemma 8.3.1']
     },
 
