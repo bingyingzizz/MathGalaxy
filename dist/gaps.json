@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-25T07:55:29.855Z",
+ "generated": "2026-12-01T03:06:55.314Z",
  "terms": 76,
  "missing": [
   {
@@ -374,6 +374,15 @@
    "gap": 17
   },
   {
+   "node": "def.relative-algebraic-closure",
+   "nodeLabel": "相对代数闭包",
+   "nodeLayer": 15,
+   "def": "def.algebraic-closure",
+   "defLabel": "代数闭包",
+   "defLayer": 23,
+   "gap": 8
+  },
+  {
    "node": "def.symplectic-basis",
    "nodeLabel": "辛基",
    "nodeLayer": 19,
@@ -398,6 +407,24 @@
    "def": "def.minimal-poly",
    "defLabel": "极小多项式",
    "defLayer": 19,
+   "gap": 4
+  },
+  {
+   "node": "def.separable-element",
+   "nodeLabel": "可分代数元",
+   "nodeLayer": 15,
+   "def": "def.minimal-poly",
+   "defLabel": "极小多项式",
+   "defLayer": 19,
+   "gap": 4
+  },
+  {
+   "node": "def.annihilator-element",
+   "nodeLabel": "模元素的零化子",
+   "nodeLayer": 12,
+   "def": "def.annihilator",
+   "defLabel": "零化子",
+   "defLayer": 16,
    "gap": 4
   },
   {
@@ -443,6 +470,24 @@
    "def": "def.linear-map",
    "defLabel": "线性映射",
    "defLayer": 14,
+   "gap": 2
+  },
+  {
+   "node": "thm.simple-algebraic-degree",
+   "nodeLabel": "单生成代数扩张的次数公式",
+   "nodeLayer": 17,
+   "def": "def.minimal-poly",
+   "defLabel": "极小多项式",
+   "defLayer": 19,
+   "gap": 2
+  },
+  {
+   "node": "prop.relative-algebraic-closure-field",
+   "nodeLabel": "相对代数闭包是中间域",
+   "nodeLayer": 21,
+   "def": "def.algebraic-closure",
+   "defLabel": "代数闭包",
+   "defLayer": 23,
    "gap": 2
   },
   {
@@ -518,6 +563,15 @@
    "gap": 0
   },
   {
+   "node": "prop.ab-axioms-examples",
+   "nodeLabel": "AB 公理的例子表",
+   "nodeLayer": 21,
+   "def": "def.pontryagin-dual",
+   "defLabel": "Pontryagin 对偶",
+   "defLayer": 21,
+   "gap": 0
+  },
+  {
    "node": "def.divisible-group",
    "nodeLabel": "可除群",
    "nodeLayer": 10,
@@ -536,7 +590,7 @@
    "gap": 0
   }
  ],
- "noEdgeAll": 54,
+ "noEdgeAll": 60,
  "noEdgeOk": 39,
  "noEdgeOkStale": [
   "def.bundle-section>def.differential-form",
