@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T03:06:55.314Z",
+ "generated": "2026-12-01T12:06:50.283Z",
  "terms": 76,
  "missing": [
   {
@@ -437,6 +437,15 @@
    "gap": 3
   },
   {
+   "node": "thm.riesz-markov",
+   "nodeLabel": "Riesz–Markov 表示",
+   "nodeLayer": 21,
+   "def": "def.signed-measure",
+   "defLabel": "符号测度",
+   "defLayer": 24,
+   "gap": 3
+  },
+  {
    "node": "prop.matrix-category",
    "nodeLabel": "矩阵范畴",
    "nodeLayer": 13,
@@ -455,12 +464,12 @@
    "gap": 2
   },
   {
-   "node": "thm.riesz-markov",
-   "nodeLabel": "Riesz–Markov 表示",
-   "nodeLayer": 21,
-   "def": "def.signed-measure",
-   "defLabel": "符号测度",
-   "defLayer": 23,
+   "node": "thm.riemann-lebesgue",
+   "nodeLabel": "Riemann–Lebesgue 引理",
+   "nodeLayer": 20,
+   "def": "def.series",
+   "defLabel": "级数收敛",
+   "defLayer": 22,
    "gap": 2
   },
   {
@@ -590,7 +599,7 @@
    "gap": 0
   }
  ],
- "noEdgeAll": 60,
+ "noEdgeAll": 61,
  "noEdgeOk": 39,
  "noEdgeOkStale": [
   "def.bundle-section>def.differential-form",

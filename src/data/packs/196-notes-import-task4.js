@@ -13,7 +13,7 @@ window.MG = window.MG || {};
         "analysis"
       ],
       "tags": [],
-      "statement": "对实数列 $(u_n)_{n\\ge1}$，令 $P_n=\\prod_{k=1}^n u_k$。若 $P_n$ 收敛到非零实数，则称无穷乘积 $\\prod_{n\\ge1}u_n$ 收敛。"
+      "statement": "对实数列 $(u_n)_{n\\ge1}$，令 $P_n=\\prod_{k=1}^n u_k$。称无穷乘积 $\\prod_{n\\ge1}u_n$ 收敛，当且仅当 $P_n$ 收敛到非零实数。"
     },
     {
       "id": "thm.product-necessary",
@@ -728,16 +728,10 @@ window.MG = window.MG || {};
     {
       "id": "imp.mg4h1-positive-product",
       "kind": "implication",
-      "sources": [
-        "thm.product-log",
-        "thm.series-term-zero",
-        "thm.comparison-test",
-        "def.exp-function",
-        "def.log-function"
-      ],
+      "sources": ["thm.product-log", "thm.product-necessary", "thm.series-term-zero", "thm.comparison-test", "def.log-function"],
       "target": "thm.positive-product",
       "title": "非负增量无穷乘积判据",
-      "proof": "由正项乘积对数判据，比较 $\\sum\\log(1+\\alpha_n)$ 与 $\\sum\\alpha_n$。若后者收敛则 $\\alpha_n\\to0$；若前者收敛则 $\\log(1+\\alpha_n)\\to0$，由指数函数连续性亦得 $\\alpha_n\\to0$。因 $\\lim_{t\\to0}\\log(1+t)/t=1$，对最终的非负 $\\alpha_n$ 有 $\\alpha_n/2\\le\\log(1+\\alpha_n)\\le2\\alpha_n$（零项也成立）。比较判别法给出同敛散。"
+      "proof": "若 $\\sum\\alpha_n$ 收敛，由通项必要条件得 $\\alpha_n\\to0$。若 $\\prod_{n\\ge1}(1+\\alpha_n)$ 收敛，由乘积收敛的必要条件也得 $\\alpha_n\\to0$，且正项乘积的对数判据给出 $\\sum\\log(1+\\alpha_n)$ 收敛。因为 $\\log 1=0$ 且 $\\log$ 在 $1$ 的导数为 $1$，有 $\\lim_{t\\to0}\\log(1+t)/t=1$。因而对充分大的 $n$，$\\alpha_n/2\\le\\log(1+\\alpha_n)\\le2\\alpha_n$，零项也满足。两个方向均可用比较判别法，再由正项乘积的对数判据换回乘积。"
     },
     {
       "id": "imp.mg4h1-finite-domain-field",
@@ -940,13 +934,10 @@ window.MG = window.MG || {};
     {
       "id": "imp.mg4h1-product-log",
       "kind": "implication",
-      "sources": [
-        "def.log-function",
-        "def.exp-function"
-      ],
+      "sources": ["def.log-function", "def.exp-function", "prop.differentiable-implies-continuous", "prop.limit-arithmetic"],
       "target": "thm.product-log",
       "title": "正项无穷乘积的对数判据",
-      "proof": "因 $u_n>0$，$P_n>0$ 且 $\\log P_n=\\sum_{j=1}^n\\log u_j$。若 $P_n\\to L\\ne0$，则 $L>0$，连续性给出 $\\log P_n\\to\\log L$。反之若对数部分和趋于 $s\\in\\mathbb R$，则 $P_n=\\exp(\\log P_n)\\to e^s>0$。"
+      "proof": "因 $u_n>0$，部分积 $P_n>0$，且 $\\log P_n=\\sum_{j=1}^n\\log u_j$。实对数与实指数可导，故连续。若 $P_n\\to L\\ne0$，由极限保序知 $L>0$，从而 $\\log P_n\\to\\log L$。反之若对数部分和趋于 $s\\in\\mathbb R$，则 $P_n=\\exp(\\log P_n)\\to\\exp s>0$。"
     },
     {
       "id": "imp.mg4h1-finite-field-galois",

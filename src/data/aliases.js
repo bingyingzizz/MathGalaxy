@@ -34,6 +34,36 @@ MG.aliases = {
   /* ------------------------------------------------------------ 别名 */
   nodes: [
     /* Task 4 — explicit English names (draft) */
+    {
+      id: "def.series-positive-negative-part",
+      en: "Positive and negative parts of a series",
+      aka: ["级数的正部与负部", "正部级数", "负部级数"],
+    },
+    {
+      id: "thm.absolute-convergence-positive-negative-parts",
+      en: "Absolute convergence via positive and negative parts",
+      aka: ["绝对收敛的正负部刻画", "正负部收敛"],
+    },
+    {
+      id: "thm.conditional-convergence-positive-negative-parts-diverge",
+      en: "Divergence of both parts under conditional convergence",
+      aka: ["条件收敛的正负部均发散", "正负部发散"],
+    },
+    {
+      id: "thm.series-linearity",
+      en: "Linearity of convergent series",
+      aka: ["收敛级数的线性组合", "级数线性性"],
+    },
+    {
+      id: "thm.series-square-and-product-equiconvergence",
+      en: "Square-series criterion for infinite products",
+      aka: ["平方项级数与无穷乘积同敛散", "乘积平方项判据"],
+    },
+    {
+      id: "thm.infinite-product-absolute-convergence",
+      en: "Sufficient absolute-convergence criterion for infinite products",
+      aka: ["无穷乘积的绝对收敛充分判据", "无穷乘积绝对收敛"],
+    },
     {"id": "def.infinite-product", "en": "Convergence of infinite products", "aka": ["Convergence of infinite products"]},
     {"id": "thm.product-necessary", "en": "Necessary conditions for convergence of infinite products", "aka": ["Necessary conditions for convergence of infinite products"]},
     {"id": "thm.product-log", "en": "Logarithm test for positive infinite products", "aka": ["Logarithm test for positive infinite products"]},

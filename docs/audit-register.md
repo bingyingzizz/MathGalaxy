@@ -24,8 +24,31 @@
 | AR-14 | `def.solid-group` | 使用 $\mathbb Z[S]$ 但缺少足够明确的定义、所在范畴与定义依赖；需区分「自由凝聚阿贝尔群」与「抽象自由阿贝尔群」 | hypothesis | detected | |
 | AR-15 | `imp.riesz-markov-inputs` | LaTeX 表达式被误写成 Markdown 行内代码，及相关公式标记问题 | hypothesis | detected | Task 3 是引擎任务，未改任何数学陈述 |
 | AR-16 | 全站记号与隐含假设（通用审计要求） | 未定义的记号、缺失的对象/态射类型、隐含的数学假设、记号不一致、缺失的真实定义依赖 | hypothesis | detected | 审计线索，**不是已确认的全站缺陷**；母语写法的数学家人名（如西里尔字母）不是错误 |
+| AR-17 | `imp.rearrangement` 和 `thm.rearrangement` Notes | 正负分解用于复项时失效，例如首项为 $i$ | verified-by-source + reasoned · 5F.3 B | repaired（候选） | 改用非负项上确界与绝对尾和估计，保留实数和复数域 |
+| AR-18 | `imp.riemann-rearrangement` 和 `thm.riemann-rearrangement` | 未定义的无穷差、零项遗失、越界与无穷目标论证缺步 | verified-by-source + reasoned · 5F.3 B | repaired（候选） | 改用独立正负部发散引理及三组下标，覆盖所有目标 |
+| AR-19 | `imp.series-product` 和 `thm.series-product` Notes | 二重和与分组换序论证缺步，历史证明依赖重排 | verified-by-source + reasoned · 5F.3 B | repaired（候选） | 有限三角形与内接方形尾估计，直接证明绝对收敛 |
+| AR-20 | `def.conditional-convergence`、`def.series`、`def.absolute-convergence` Notes | 复项重排过度推广、收敛重排误述、卷积与逐项相乘术语混淆 | verified-by-source + reasoned · 5F.3 B | repaired（候选） | 中英候选同步，英文为 draft；原图仍待升格 |
+| AR-21 | 两个无穷乘积源陈述与 L2 修订，级数正负部相邻源公式 | 零因子反例；误写绝对值为正负部之差 | verified-by-source（原包转写）+ reasoned · 5F.3 A | repaired（候选） | 原陈述和反例永久保留；候选采用实数、非零因子及独立重构证明 |
+| AR-22 | `imp.mg4h1-positive-product`、`imp.mg4h1-product-log` 与 `def.infinite-product` | 明确对数导数、连续性依赖、增量趋零及收敛定义 | verified-by-source + reasoned · 5F.3 B | repaired（候选） | 指数、对数性质的独立节点拆分另行审理 |
+| AR-23 | `def.exp-function`、`def.log-function` | 定义并列定理性质，独立证明及构造依赖待梳理 | reasoned · 5F.3 B | deferred | 本次核对乘积应用及无环性；扩大审计范围前保留既有组织 |
+| AR-24 | `thm.absolute-implies-convergent`、`imp.absolute-implies` 及下游 `imp.rearrangement`、`imp.series-product` | 原证明调用仅适用于实级数的 Cauchy 准则，无法支撑复数域；两条下游边缺复数模长三角不等式前提 | verified-by-source + reasoned · 5F.3 Fresh Review | confirmed | 同一超边保留实数论证，在复数支证明实部虚部收敛；复数级数收敛在 `def.series` 明确 |
+
+### Task 5F.3 · 2026-12-01
+
+- AR-17 至 AR-22 经两包外审并核对源图后确认，随后在同一图快照上完成候选订正并构建。覆盖、外审发现、拒绝项、候选修复和独立验证状态见 `_audit/review-v1/integrations/task5f3-20261201/`。基线 Git 为 `85389ed088fd5bb0a2c36505e1987a42a5c03168`，对象与图哈希见该目录的 `coverage.json`。
+- 独立重新审阅候选修补后的完整中英文论证仍待安排。外审结果与机械验证的通过均无形式认证效力，原图未升格。
+- 2026-12-01 Fresh Review：用户转述的独立复核接受原候选六个新节点、十条论证及对应译文。AR-24 经确认、修订、复查和候选构建。最终依赖、逐字段验证和原始补充意见见 `fresh-review.md` 与 `validation.json`。该候选可在用户授权后升格，AR-23 延至 Task 6。
 
 ## 不属于「错误」的保留项
 
 - Le Stum 的归属本身有证据支持，**不是**已识别的错误（Task 2.5 §4 末）。
 - 同一定理的多种不同有效证明合法，不应因「重复」被合并。
+
+## Task 5F.4 - 2026-12-01
+
+- AR-17 through AR-22: repaired -> verified -> built.
+- AR-24: confirmed -> repaired -> verified -> built.
+- Evidence: Task 5F.3 external review, Fresh Review, approved integration patch, and canonical v0.9.5 build.
+- AR-23 remains deferred to Task 6.
+- Publication and closure remain pending live verification.
+- Formal certification remains false.

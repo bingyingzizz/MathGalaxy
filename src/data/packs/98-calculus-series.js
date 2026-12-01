@@ -19,6 +19,70 @@ window.MG = window.MG || {};
 
   name: '初等微积分：数项级数的敛散性',
   nodes: [
+    {
+      id: "def.series-positive-negative-part",
+      cluster: "analysis.series",
+      type: "definition",
+      label: "级数的正部与负部",
+      title: "级数的正部与负部",
+      regions: ["analysis"],
+      tags: ["定义", "级数"],
+      statement: "设 $(u_n)$ 为实数列，定义正部 $u_n^+=\\max\\{u_n,0\\}$ 与负部 $u_n^-=\\max\\{-u_n,0\\}$。级数 $\\sum u_n^+$ 与 $\\sum u_n^-$ 分别称为 $\\sum u_n$ 的正部级数与负部级数。",
+    },
+    {
+      id: "thm.absolute-convergence-positive-negative-parts",
+      cluster: "analysis.series",
+      type: "theorem",
+      label: "绝对收敛的正负部刻画",
+      title: "绝对收敛的正负部刻画",
+      regions: ["analysis"],
+      tags: ["定理", "级数"],
+      statement: "实级数 $\\sum u_n$ 绝对收敛当且仅当其正部级数 $\\sum u_n^+$ 与负部级数 $\\sum u_n^-$ 均收敛。",
+    },
+    {
+      id: "thm.conditional-convergence-positive-negative-parts-diverge",
+      cluster: "analysis.series",
+      type: "theorem",
+      label: "条件收敛的正负部均发散",
+      title: "条件收敛的正负部均发散",
+      regions: ["analysis"],
+      tags: ["定理", "级数"],
+      statement: "若实级数 $\\sum u_n$ 条件收敛，则其正部级数 $\\sum u_n^+$ 与负部级数 $\\sum u_n^-$ 的部分和均趋于 $+\\infty$。",
+    },
+    {
+      id: "thm.series-linearity",
+      cluster: "analysis.series",
+      type: "theorem",
+      label: "收敛级数的线性组合",
+      title: "收敛级数的线性组合",
+      regions: ["analysis"],
+      tags: ["定理", "级数"],
+      statement: [
+        "设 $\\sum a_n$ 与 $\\sum b_n$ 是收敛的实级数，$\\lambda,\\mu\\in\\mathbb{R}$。则 $\\sum(\\lambda a_n+\\mu b_n)$ 收敛，且",
+        "",
+        "$$\\sum_{n=1}^{\\infty}(\\lambda a_n+\\mu b_n)=\\lambda\\sum_{n=1}^{\\infty}a_n+\\mu\\sum_{n=1}^{\\infty}b_n.$$"
+      ].join('\n'),
+    },
+    {
+      id: "thm.series-square-and-product-equiconvergence",
+      cluster: "analysis.series",
+      type: "theorem",
+      label: "平方项级数与无穷乘积同敛散",
+      title: "平方项级数与无穷乘积同敛散",
+      regions: ["analysis"],
+      tags: ["定理", "级数", "无穷乘积"],
+      statement: "设 $(\\alpha_n)$ 为实数列，$\\sum\\alpha_n$ 收敛，且对所有 $n$ 有 $1+\\alpha_n\\ne0$。则 $\\sum\\alpha_n^2$ 收敛当且仅当无穷乘积 $\\prod_{n=1}^{\\infty}(1+\\alpha_n)$ 收敛于非零极限。",
+    },
+    {
+      id: "thm.infinite-product-absolute-convergence",
+      cluster: "analysis.series",
+      type: "theorem",
+      label: "无穷乘积的绝对收敛充分判据",
+      title: "无穷乘积的绝对收敛充分判据",
+      regions: ["analysis"],
+      tags: ["定理", "级数", "无穷乘积"],
+      statement: "设 $(\\alpha_n)$ 为实数列，且对所有 $n$ 有 $1+\\alpha_n\\ne0$。若无穷乘积 $\\prod_{n=1}^{\\infty}(1+|\\alpha_n|)$ 收敛，则 $\\prod_{n=1}^{\\infty}(1+\\alpha_n)$ 收敛于非零极限。",
+    },
 
     {
       id: 'thm.cauchy-criterion-series',
@@ -157,13 +221,19 @@ window.MG = window.MG || {};
       regions: ['analysis'],
       tags: ['定义', '级数', '收敛'],
       statement: [
-        '设 $\\{a_n\\} \\subseteq \\mathbb{R}$（或 $\\mathbb{C}$）。称级数 $\\sum a_n$ **绝对收敛**，当且仅当正项级数',
+        '设 $\\{a_n\\} \\subseteq \\mathbb{R}$（或 $\\mathbb{C}$）。称级数 $\\sum a_n$ **绝对收敛**，当且仅当非负项级数',
         '',
         '$$\\sum_{n=1}^{\\infty} |a_n|$$',
         '',
         '收敛。'
       ].join('\n'),
-      notes: "⭐ 绝对收敛是这一包的分水岭：**绝对收敛的级数可以被当作有限和来对待** —— 可以任意换序（重排不变）、可以逐项相乘（Cauchy 乘积）、可以任意加括号。\n\n条件收敛级数一般不能任意重排，Cauchy 乘积也不保证收敛。但任何收敛级数按原顺序分成非空有限连续块后仍收敛到原和，因为分组部分和是原部分和的子列。\n\n⭐ 它把一般项级数的问题**归约成正项级数**：一旦验证了 $\\sum |a_n|$ 收敛，就可以动用比较、Kummer、根值、积分、凝聚这一整族判据。\n\n⚠ 绝对收敛蕴含收敛，所以它是比普通收敛更强的条件；反过来不成立（见「条件收敛」）。它额外保证的是与符号、求和顺序无关的稳定性。",
+      notes: [
+        "绝对收敛的级数可以任意重排而保持原和，也可按原顺序任意分成非空有限连续块。两个绝对收敛的级数的乘积可用 Cauchy 卷积计算。",
+        "",
+        "任意收敛级数按原顺序分成非空有限连续块后，仍收敛到原和，因为分组部分和是原部分和的子列。仅有条件收敛时，重排与 Cauchy 乘积的收敛性都需要另行判断。",
+        "",
+        "绝对收敛蕴含收敛。反过来不成立，交错调和级数就是反例。"
+      ].join('\n'),
       refs: ['Rudin, Principles of Mathematical Analysis, Ch. 3']
     },
     {
@@ -183,7 +253,11 @@ window.MG = window.MG || {};
         '',
         '它收敛，而取绝对值之后就是发散的调和级数。'
       ].join('\n'),
-      notes: '⭐ 条件收敛的级数是**脆弱的**：Riemann 重排定理说，它的项可以被重新排列成收敛到**任意**事先指定的值（甚至发散到 $\\pm\\infty$）。\n\n所以对它做任何「交换次序」的动作都必须先证明合法性。\n\n⚠ 交错调和级数收敛到 $\\ln 2$，但把「一个正项、两个负项」这样重排之后会收敛到 $\\frac{1}{2}\\ln 2$ —— 同一个级数、同样的项、不同的和。\n\n⭐ 判据层面：条件收敛只能用 Abel–Dirichlet 那一族来判（正项判据全部失灵）。',
+      notes: [
+        "对条件收敛的实级数，Riemann 重排定理给出趋于任意指定实数或趋于 $+\\infty$、$-\\infty$ 的重排。交错调和级数的原和是 $\\ln 2$；依原顺序交替取一个正项、两个负项，则和为 $\\frac{1}{2}\\ln 2$。",
+        "",
+        "复级数的条件收敛本身不足以保证能任意指定复数和。Abel 与 Dirichlet 判别法是检验级数收敛的两种方法，交错级数也可直接用 Leibniz 判别法检验。"
+      ].join('\n'),
       refs: ['Rudin, Principles of Mathematical Analysis, Ch. 3']
     },
     {
@@ -195,11 +269,11 @@ window.MG = window.MG || {};
       regions: ['analysis'],
       tags: ['定理', '级数', '收敛'],
       statement: [
-        '若 $\\sum |a_n|$ 收敛，则 $\\sum a_n$ 收敛，且',
+        '设 $(a_n)$ 为实数列或复数列。若 $\\sum |a_n|$ 收敛，则 $\\sum a_n$ 收敛，且',
         '',
         '$$\\Bigl| \\sum_{n=1}^{\\infty} a_n \\Bigr| \\le \\sum_{n=1}^{\\infty} |a_n|$$'
       ].join('\n'),
-      notes: '⭐ 证明只用一次三角不等式（注意 $|\\sum_{k=m+1}^{n} a_k| \\le \\sum_{k=m+1}^{n} |a_k|$）加上级数的 Cauchy 准则。\n\n⚠ **不反向**：交错调和级数收敛但不绝对收敛。\n\n⭐ 这条定理实际上的用法是**归约**：要证一个一般项级数收敛，先去证 $\\sum |a_n|$ 收敛 —— 后者是正项级数，能用的工具多得多。',
+      notes: "实级数的证明用实数的三角不等式与实级数的 Cauchy 准则。复级数可以先检验实部和虚部的绝对收敛。\n\n交错调和级数收敛但不绝对收敛。",
       refs: ['Rudin, Principles of Mathematical Analysis, Ch. 3']
     },
     {
@@ -211,11 +285,11 @@ window.MG = window.MG || {};
       regions: ['analysis'],
       tags: ['定理', '级数', '收敛'],
       statement: [
-        '设 $\\sum a_n$ **绝对收敛**，$\\sigma : \\mathbb{N} \\to \\mathbb{N}$ 是任意双射。则 $\\sum a_{\\sigma(n)}$ 也绝对收敛，且',
-        '',
-        '$$\\sum_{n=1}^{\\infty} a_{\\sigma(n)} = \\sum_{n=1}^{\\infty} a_n$$'
+        "设 $(a_n)$ 为实数列或复数列，$\\sum a_n$ **绝对收敛**，$\\sigma : \\mathbb{N} \\to \\mathbb{N}$ 为任意双射。则 $\\sum a_{\\sigma(n)}$ 也绝对收敛，且",
+        "",
+        "$$\\sum_{n=1}^{\\infty} a_{\\sigma(n)} = \\sum_{n=1}^{\\infty} a_n$$"
       ].join('\n'),
-      notes: '⭐ 这条定理的实质是：**绝对收敛的级数是一个「可交换的和」** —— 像有限和一样，加法的次序不影响结果。\n\n⭐ 证明思路：先对非负项级数证（此时重排后的部分和与原级数的部分和互相夹住），再拆成正负部或实部虚部。\n\n⚠ 条件收敛时结论**彻底失效**（见「Riemann 重排定理」）。\n\n所以「能不能重排」是判断一个级数是否绝对收敛的最直观标志。',
+      notes: "任意重排最终都包含原级数的任一有限前缀，余下项对部分和的影响由绝对值级数的尾和控制。",
       refs: ['Rudin, Principles of Mathematical Analysis, Ch. 3']
     },
     {
@@ -227,13 +301,13 @@ window.MG = window.MG || {};
       regions: ['analysis'],
       tags: ['定理', '级数', '收敛', '反例'],
       statement: [
-        '设实级数 $\\sum a_n$ **条件收敛**（收敛但不绝对收敛）。则对**任意** $s \\in \\overline{\\mathbb{R}}$（即任意实数，或 $\\pm\\infty$）都存在双射 $\\sigma : \\mathbb{N} \\to \\mathbb{N}$ 使',
-        '',
-        '$$\\sum_{n=1}^{\\infty} a_{\\sigma(n)} = s$$',
-        '',
-        '并且也存在重排使其部分和**不收敛**。'
+        "设实级数 $\\sum a_n$ **条件收敛**（收敛但不绝对收敛）。则对任意 $s\\in\\overline{\\mathbb{R}}$（实数或 $\\pm\\infty$），都存在双射 $\\sigma:\\mathbb{N}\\to\\mathbb{N}$ 使",
+        "",
+        "$$\\sum_{n=1}^{\\infty} a_{\\sigma(n)}=s$$",
+        "",
+        "并且存在重排使部分和不存在扩展实极限。"
       ].join('\n'),
-      notes: '⭐ 这是初等分析里最反直觉的反例之一：**同一个级数、同样的项、同样的顺序集合，换个次序结果可以是你想要的任何数**。\n\n⭐ 机制：条件收敛时正项之和与负项之和**各自都是 $+\\infty$ 与 $-\\infty$（绝对值意义下）**，但两者抵消得刚好。\n\n于是可以「加正项直到超过 $s$，再加负项直到低于 $s$」，来回一次比一次更接近 —— 因为通项趋于零，这个过程收敛到 $s$。\n\n⚠ 反过来：绝对收敛时重排不变（见「重排不变性」）。\n\n所以「重排」这个操作恰好把两个世界分开了。',
+      notes: "有限目标的构造交替越过目标值。各次越界的误差由最后一项控制，严格正负项及零项都按各自下标顺序取出。",
       refs: ['Rudin, Principles of Mathematical Analysis, Ch. 3']
     },
     {
@@ -247,15 +321,19 @@ window.MG = window.MG || {};
       regions: ['analysis'],
       tags: ['定理', '级数', '收敛'],
       statement: [
-        '设 $\\sum a_n$ 与 $\\sum b_n$ 都**绝对收敛**，记',
-        '',
-        '$$c_n := \\sum_{k=0}^{n} a_k b_{n-k}$$',
-        '',
-        '（**Cauchy 乘积**）。则 $\\sum c_n$ 绝对收敛，且',
-        '',
-        '$$\\sum_{n=0}^{\\infty} c_n = \\Bigl( \\sum_{n=0}^{\\infty} a_n \\Bigr)\\Bigl( \\sum_{n=0}^{\\infty} b_n \\Bigr)$$'
+        "设 $(a_n)_{n\\ge0}$ 与 $(b_n)_{n\\ge0}$ 同为实数列或同为复数列，且 $\\sum a_n$ 与 $\\sum b_n$ 都**绝对收敛**。令",
+        "",
+        "$$c_n := \\sum_{k=0}^{n} a_k b_{n-k}$$",
+        "",
+        "为 Cauchy 乘积的系数。则 $\\sum c_n$ 绝对收敛，且",
+        "",
+        "$$\\sum_{n=0}^{\\infty} c_n = \\Bigl( \\sum_{n=0}^{\\infty} a_n \\Bigr)\\Bigl( \\sum_{n=0}^{\\infty} b_n \\Bigr)$$"
       ].join('\n'),
-      notes: '⭐ 这是「重排不变」的第二个应用场合：$\\sum c_n$ 就是把二重和 $\\sum_{m, n} a_m b_n$ 按「对角线」重排的结果，而重排合法正是靠绝对收敛。\n\n⚠ **只收敛不绝对收敛时会失败**：$a_n = b_n = \\frac{(-1)^{n}}{\\sqrt{n+1}}$ 时两个级数都收敛，但它们的 Cauchy 乘积发散（通项不趋于零）。\n\n⭐ 这一条是幂级数乘法的依据（两个绝对收敛的幂级数相乘，系数就是卷积）—— 也是后面 `analysis.uniform` 那一包要用到的东西。',
+      notes: [
+        "两个绝对收敛的幂级数相乘时，所得系数由 Cauchy 卷积给出。",
+        "",
+        "若两个级数都只条件收敛，Cauchy 乘积可能发散。例如 $a_n=b_n=(-1)^n/\\sqrt{n+1}$，两级数均由交错级数判别法收敛。由 $\\sqrt{(k+1)(n-k+1)}\\le(n+2)/2$ 得 $|c_n|\\ge 2(n+1)/(n+2)$，故通项不趋零。"
+      ].join('\n'),
       refs: ['Rudin, Principles of Mathematical Analysis, Ch. 3']
     },
     {
@@ -415,6 +493,92 @@ window.MG = window.MG || {};
   ],
 
   edges: [
+    {"id": "dep.5f3-real-absolute-implies-convergent", "kind": "definition", "definition": "def.real", "usedBy": "thm.absolute-implies-convergent"},
+    {"id": "dep.5f3-complex-absolute-implies-convergent", "kind": "definition", "definition": "def.complex", "usedBy": "thm.absolute-implies-convergent"},
+    {"id": "dep.5f3-series-absolute-implies-convergent", "kind": "definition", "definition": "def.series", "usedBy": "thm.absolute-implies-convergent"},
+    {"id": "dep.5f3-complex-series", "kind": "definition", "definition": "def.complex", "usedBy": "def.series"},
+    {"id": "dep.real-series-positive-negative-part", "kind": "definition", "definition": "def.real", "usedBy": "def.series-positive-negative-part"},
+    {"id": "dep.series-series-positive-negative-part", "kind": "definition", "definition": "def.series", "usedBy": "def.series-positive-negative-part"},
+    {"id": "dep.real-absolute-convergence-positive-negative-parts", "kind": "definition", "definition": "def.real", "usedBy": "thm.absolute-convergence-positive-negative-parts"},
+    {"id": "dep.series-absolute-convergence-positive-negative-parts", "kind": "definition", "definition": "def.series", "usedBy": "thm.absolute-convergence-positive-negative-parts"},
+    {"id": "dep.series-positive-negative-part-absolute-convergence-positive-negative-parts", "kind": "definition", "definition": "def.series-positive-negative-part", "usedBy": "thm.absolute-convergence-positive-negative-parts"},
+    {"id": "dep.absolute-convergence-absolute-convergence-positive-negative-parts", "kind": "definition", "definition": "def.absolute-convergence", "usedBy": "thm.absolute-convergence-positive-negative-parts"},
+    {"id": "dep.real-conditional-convergence-positive-negative-parts-diverge", "kind": "definition", "definition": "def.real", "usedBy": "thm.conditional-convergence-positive-negative-parts-diverge"},
+    {"id": "dep.series-conditional-convergence-positive-negative-parts-diverge", "kind": "definition", "definition": "def.series", "usedBy": "thm.conditional-convergence-positive-negative-parts-diverge"},
+    {"id": "dep.series-positive-negative-part-conditional-convergence-positive-negative-parts-diverge", "kind": "definition", "definition": "def.series-positive-negative-part", "usedBy": "thm.conditional-convergence-positive-negative-parts-diverge"},
+    {"id": "dep.conditional-convergence-conditional-convergence-positive-negative-parts-diverge", "kind": "definition", "definition": "def.conditional-convergence", "usedBy": "thm.conditional-convergence-positive-negative-parts-diverge"},
+    {"id": "dep.real-series-linearity", "kind": "definition", "definition": "def.real", "usedBy": "thm.series-linearity"},
+    {"id": "dep.series-series-linearity", "kind": "definition", "definition": "def.series", "usedBy": "thm.series-linearity"},
+    {"id": "dep.real-series-square-and-product-equiconvergence", "kind": "definition", "definition": "def.real", "usedBy": "thm.series-square-and-product-equiconvergence"},
+    {"id": "dep.series-series-square-and-product-equiconvergence", "kind": "definition", "definition": "def.series", "usedBy": "thm.series-square-and-product-equiconvergence"},
+    {"id": "dep.infinite-product-series-square-and-product-equiconvergence", "kind": "definition", "definition": "def.infinite-product", "usedBy": "thm.series-square-and-product-equiconvergence"},
+    {"id": "dep.real-infinite-product-absolute-convergence", "kind": "definition", "definition": "def.real", "usedBy": "thm.infinite-product-absolute-convergence"},
+    {"id": "dep.infinite-product-infinite-product-absolute-convergence", "kind": "definition", "definition": "def.infinite-product", "usedBy": "thm.infinite-product-absolute-convergence"},
+    {"id": "dep.5f3-real-rearrangement", "kind": "definition", "definition": "def.real", "usedBy": "thm.rearrangement"},
+    {"id": "dep.5f3-complex-rearrangement", "kind": "definition", "definition": "def.complex", "usedBy": "thm.rearrangement"},
+    {"id": "dep.5f3-bijection-rearrangement", "kind": "definition", "definition": "def.bijection", "usedBy": "thm.rearrangement"},
+    {"id": "dep.5f3-series-rearrangement", "kind": "definition", "definition": "def.series", "usedBy": "thm.rearrangement"},
+    {"id": "dep.5f3-absolute-convergence-rearrangement", "kind": "definition", "definition": "def.absolute-convergence", "usedBy": "thm.rearrangement"},
+    {"id": "dep.5f3-real-riemann-rearrangement", "kind": "definition", "definition": "def.real", "usedBy": "thm.riemann-rearrangement"},
+    {"id": "dep.5f3-extended-real-riemann-rearrangement", "kind": "definition", "definition": "def.extended-real", "usedBy": "thm.riemann-rearrangement"},
+    {"id": "dep.5f3-bijection-riemann-rearrangement", "kind": "definition", "definition": "def.bijection", "usedBy": "thm.riemann-rearrangement"},
+    {"id": "dep.5f3-series-riemann-rearrangement", "kind": "definition", "definition": "def.series", "usedBy": "thm.riemann-rearrangement"},
+    {"id": "dep.5f3-conditional-convergence-riemann-rearrangement", "kind": "definition", "definition": "def.conditional-convergence", "usedBy": "thm.riemann-rearrangement"},
+    {"id": "dep.5f3-real-series-product", "kind": "definition", "definition": "def.real", "usedBy": "thm.series-product"},
+    {"id": "dep.5f3-complex-series-product", "kind": "definition", "definition": "def.complex", "usedBy": "thm.series-product"},
+    {"id": "dep.5f3-series-series-product", "kind": "definition", "definition": "def.series", "usedBy": "thm.series-product"},
+    {"id": "dep.5f3-absolute-convergence-series-product", "kind": "definition", "definition": "def.absolute-convergence", "usedBy": "thm.series-product"},
+    {"id": "dep.5f3-real-conditional-convergence", "kind": "definition", "definition": "def.real", "usedBy": "def.conditional-convergence"},
+    {"id": "dep.5f3-complex-conditional-convergence", "kind": "definition", "definition": "def.complex", "usedBy": "def.conditional-convergence"},
+    {"id": "dep.5f3-series-conditional-convergence", "kind": "definition", "definition": "def.series", "usedBy": "def.conditional-convergence"},
+    {"id": "dep.5f3-log-function-product-log", "kind": "definition", "definition": "def.log-function", "usedBy": "thm.product-log"},
+    {"id": "dep.5f3-real-infinite-product", "kind": "definition", "definition": "def.real", "usedBy": "def.infinite-product"},
+    {"id": "dep.5f3-module-scalar-restriction", "kind": "definition", "definition": "def.module", "usedBy": "def.scalar-restriction"},
+    {"id": "dep.5f3-ring-hom-scalar-restriction", "kind": "definition", "definition": "def.ring-hom", "usedBy": "def.scalar-restriction"},
+    {
+      id: "imp.series-linearity",
+      kind: "implication",
+      sources: ["prop.limit-arithmetic"],
+      target: "thm.series-linearity",
+      title: "部分和的线性性与极限运算",
+      proof: "设 $A_N=\\sum_{n=1}^N a_n$ 与 $B_N=\\sum_{n=1}^N b_n$，其极限分别为 $A$ 与 $B$。由有限和的线性性，$\\sum_{n=1}^N(\\lambda a_n+\\mu b_n)=\\lambda A_N+\\mu B_N$。由极限的四则运算，右侧趋于 $\\lambda A+\\mu B$。∎",
+    },
+    {
+      id: "imp.absolute-convergence-positive-negative-parts",
+      kind: "implication",
+      sources: ["thm.comparison-test", "thm.series-linearity"],
+      target: "thm.absolute-convergence-positive-negative-parts",
+      title: "比较判别法与收敛级数的线性性",
+      proof: "逐项有 $0\\le u_n^+\\le|u_n|$、$0\\le u_n^-\\le|u_n|$，且 $|u_n|=u_n^++u_n^-$。若 $\\sum|u_n|$ 收敛，比较判别法分别给出 $\\sum u_n^+$ 和 $\\sum u_n^-$ 收敛。若两者都收敛，级数线性性给出 $\\sum(u_n^++u_n^-)$ 收敛，即 $\\sum u_n$ 绝对收敛。∎",
+    },
+    {
+      id: "imp.conditional-convergence-positive-negative-parts-diverge",
+      kind: "implication",
+      sources: ["thm.absolute-convergence-positive-negative-parts", "thm.series-linearity", "thm.monotone-convergence"],
+      target: "thm.conditional-convergence-positive-negative-parts-diverge",
+      title: "正负部刻画与非负部分和",
+      proof: "若两部级数都收敛，正负部刻画给出 $\\sum u_n$ 绝对收敛，与假设矛盾。若 $\\sum u_n^+$ 收敛，由 $u_n^-=u_n^+-u_n$ 和收敛级数的线性性，$\\sum u_n^-$ 也收敛。若 $\\sum u_n^-$ 收敛，由 $u_n^+=u_n+u_n^-$ 同理得 $\\sum u_n^+$ 收敛。因此两部级数都发散。两列部分和非递减，由单调有界定理知它们均无上界，故均趋于 $+\\infty$。∎",
+    },
+    {
+      id: "imp.series-square-and-product-equiconvergence",
+      kind: "implication",
+      sources: ["thm.series-term-zero", "thm.product-log", "def.log-function", "thm.derivative-rules", "thm.taylor", "thm.comparison-test", "thm.series-linearity", "prop.limit-arithmetic"],
+      target: "thm.series-square-and-product-equiconvergence",
+      title: "正尾乘积的对数与平方项估计",
+      proof: [
+        "由 $\\sum\\alpha_n$ 收敛知 $\\alpha_n\\to0$。取 $N$ 使 $n\\ge N$ 时 $|\\alpha_n|\\le 1/2$。前 $N-1$ 个因子的乘积为非零实数，由极限的乘除法，原积趋于非零极限当且仅当正因子尾积趋于非零极限。由正项无穷乘积的对数判据，这等价于 $\\sum_{n\\ge N}\\log(1+\\alpha_n)$ 收敛。",
+        "",
+        "令 $h(x)=x-\\log(1+x)$。有 $h(0)=h'(0)=0$，$h''(x)=1/(1+x)^2$。对 $0<|x|\\le1/2$，Taylor 公式给出 $h(x)=x^2/(2(1+\\xi)^2)$，其中 $\\xi$ 在 $0$ 与 $x$ 之间。因此 $(2/9)x^2\\le h(x)\\le2x^2$，且 $x=0$ 时也成立。比较判别法给出 $\\sum_{n\\ge N}h(\\alpha_n)$ 与 $\\sum_{n\\ge N}\\alpha_n^2$ 同敛散。因 $\\sum_{n\\ge N}\\alpha_n$ 已收敛，由级数线性性和 $\\log(1+\\alpha_n)=\\alpha_n-h(\\alpha_n)$，对数级数收敛当且仅当 $\\sum_{n\\ge N}h(\\alpha_n)$ 收敛。有限首项不影响级数收敛，故得结论。∎"
+      ].join('\n'),
+    },
+    {
+      id: "imp.infinite-product-absolute-convergence",
+      kind: "implication",
+      sources: ["thm.positive-product", "thm.absolute-implies-convergent", "thm.series-term-zero", "thm.comparison-test", "thm.series-square-and-product-equiconvergence"],
+      target: "thm.infinite-product-absolute-convergence",
+      title: "非负增量判据与平方项级数",
+      proof: "由非负增量无穷乘积判据，$\\prod_{n=1}^{\\infty}(1+|\\alpha_n|)$ 收敛推出 $\\sum|\\alpha_n|$ 收敛，故 $\\sum\\alpha_n$ 收敛，且 $|\\alpha_n|\\to0$。充分靠后有 $\\alpha_n^2\\le|\\alpha_n|$，比较判别法给出 $\\sum\\alpha_n^2$ 收敛。结合 $1+\\alpha_n\\ne0$，平方项级数判据给出 $\\prod_{n=1}^{\\infty}(1+\\alpha_n)$ 收敛于非零极限。∎",
+    },
 
     /* ------------------------------------------------------------ 定义依赖 */
     {
@@ -578,74 +742,74 @@ window.MG = window.MG || {};
     {
       id: 'imp.absolute-implies',
       kind: 'implication',
-      sources: ['thm.cauchy-criterion-series'],
+      sources: ["thm.cauchy-criterion-series", "thm.triangle", "thm.comparison-test", "prop.complex-triangle", "prop.limit-arithmetic"],
       target: 'thm.absolute-implies-convergent',
-      title: '级数的 Cauchy 准则 $\\implies$ 绝对收敛蕴含收敛',
+      title: "实数 Cauchy 准则与复级数的分量比较",
       proof: [
-        '设 $\\sum |a_n|$ 收敛。由级数的 Cauchy 准则，给定 $\\varepsilon > 0$ 存在 $N$ 使 $n > m \\ge N$ 时 $\\sum_{k=m+1}^{n} |a_k| < \\varepsilon$。由三角不等式',
+        '**实数情形。** 设 $(a_n)$ 为实数列且 $\\sum |a_n|$ 收敛。由级数的 Cauchy 准则，给定 $\\varepsilon > 0$ 存在 $N$ 使 $n > m \\ge N$ 时 $\\sum_{k=m+1}^{n} |a_k| < \\varepsilon$。由三角不等式',
         '',
         '$$\\Bigl| \\sum_{k=m+1}^{n} a_k \\Bigr| \\le \\sum_{k=m+1}^{n} |a_k| < \\varepsilon$$',
         '',
         '再一次用 Cauchy 准则，$\\sum a_n$ 收敛。',
         '',
-        '关于和的不等式：对每个 $N$ 有 $|\\sum_{n \\le N} a_n| \\le \\sum_{n \\le N} |a_n|$，两边令 $N \\to \\infty$ 并注意绝对值函数连续即得。∎'
+        '关于和的不等式：对每个 $N$ 有 $|\\sum_{n \\le N} a_n| \\le \\sum_{n \\le N} |a_n|$，两边令 $N \\to \\infty$ 并用绝对值函数的连续性和极限的保序性即得。',
+        "",
+        "**复数情形。** 写 $a_n=x_n+iy_n$，其中 $x_n,y_n\\in\\mathbb{R}$。由复数模的公式，$|x_n|\\le |a_n|$ 且 $|y_n|\\le |a_n|$。比较判别法给出 $\\sum |x_n|$ 与 $\\sum |y_n|$ 收敛。由上面已经证明的实数情形，$\\sum x_n$ 与 $\\sum y_n$ 分别收敛到 $x$ 与 $y$。",
+        "令 $X_N=\\sum_{n=1}^{N}x_n$、$Y_N=\\sum_{n=1}^{N}y_n$。复部分和 $S_N=X_N+iY_N$ 满足 $|S_N-(x+iy)|\\le |X_N-x|+|Y_N-y|\\to0$，故 $\\sum a_n=x+iy$。",
+        "复数的有限三角不等式给出 $|S_N|\\le\\sum_{n=1}^{N}|a_n|$。对两种顺序应用三角不等式可得 $\\big||S_N|-|x+iy|\\big|\\le |S_N-(x+iy)|$，所以取模连续。对有限和不等式取极限，由实数极限的保序性得 $|x+iy|\\le\\sum_{n=1}^{\\infty}|a_n|$。∎",
       ].join('\n'),
-      note: '证明里**没有任何关于正负的假设** —— 这也是为什么它能同时对实级数和复级数成立。'
+      note: "实项与复项共用绝对收敛的假设。复项的收敛由实部和虚部的级数收敛得到。"
     },
     {
       id: 'imp.rearrangement',
       kind: 'implication',
-      sources: ['def.absolute-convergence', 'thm.absolute-implies-convergent'],
+      sources: ["def.absolute-convergence", "thm.absolute-implies-convergent", "prop.complex-triangle"],
       target: 'thm.rearrangement',
       title: '绝对收敛 $\\implies$ 重排不变',
       proof: [
-        '**先设 $a_n \\ge 0$。** 记 $S := \\sum a_n \\in [0, +\\infty]$。任取双射 $\\sigma$。',
-        '',
-        '1. 对每个 $N$，$\\sum_{n \\le N} a_{\\sigma(n)} \\le S$（有限个项是原级数的一个有限部分）。取上确界得 $\\sum_n a_{\\sigma(n)} \\le S$。',
-        '2. 反过来把 $\\sigma^{-1}$ 代进去（同一条推理用在 $\\sigma^{-1}$ 上，把 $\\sum a_n$ 看成 $\\sum a_{\\sigma(n)}$ 的重排）得 $S \\le \\sum_n a_{\\sigma(n)}$。',
-        '3. 故两者相等（有限或同时为 $+\\infty$）；特别地 $\\sum a_n < \\infty$ 时重排也收敛且和相同。',
-        '',
-        '**一般情形。** 写 $a_n = a_n^{+} - a_n^{-}$，其中 $a^{\\pm} := \\frac{|a_n| \\pm a_n}{2} \\ge 0$。由 $0 \\le a_n^{\\pm} \\le |a_n|$，两个非负级数都收敛；对它们各用上面的结论，再相减：',
-        '',
-        '$$\\sum_n a_{\\sigma(n)} = \\sum_n a_{\\sigma(n)}^{+} - \\sum_n a_{\\sigma(n)}^{-} = \\sum_n a_n^{+} - \\sum_n a_n^{-} = \\sum_n a_n$$',
-        '',
-        '绝对收敛性同理（$\\sum |a_{\\sigma(n)}| = \\sum |a_n| < \\infty$，来自非负情形）。∎'
+        "先设 $b_n\\ge0$。非负级数的和是部分和的上确界。重排的任意有限部分和所用原下标有最大值 $J$，由非负性可知该和不超过原级数的第 $J$ 个部分和。取上确界，再对反排列 $\\sigma^{-1}$ 做同样的比较，得两个非负级数的和相等（允许为 $+\\infty$）。取 $b_n=|a_n|$，可知重排后仍绝对收敛。",
+        "",
+        "由绝对收敛蕴含收敛，记原和为 $S$，原部分和为 $S_M$。给定 $\\varepsilon>0$，取 $M$ 使 $\\sum_{n>M}|a_n|<\\varepsilon$。因 $\\sigma$ 为双射，存在 $K$ 使 $\\{1,\\ldots,M\\}\\subseteq\\sigma(\\{1,\\ldots,K\\})$。当 $k\\ge K$ 时，重排部分和与 $S_M$ 的差是有限个原尾项之和，由有限三角不等式，其模小于 $\\varepsilon$。对从原下标 $M+1$ 开始的尾级数应用绝对收敛不等式，得到 $|S-S_M|\\le\\sum_{n>M}|a_n|<\\varepsilon$。故重排部分和与 $S$ 的距离小于 $2\\varepsilon$，从而趋于 $S$。∎"
       ].join('\n'),
-      note: '第 2 步「对 $\\sigma^{-1}$ 再用一次」是关键技巧：非负级数的和定义为上确界，而「有限部分」这个说法对两个方向都成立。'
+      note: "绝对值级数的非负项比较控制任意有限尾项。"
     },
     {
       id: 'imp.riemann-rearrangement',
       kind: 'implication',
-      sources: ['def.conditional-convergence'],
+      sources: ["thm.conditional-convergence-positive-negative-parts-diverge", "thm.series-term-zero"],
       target: 'thm.riemann-rearrangement',
       title: '条件收敛 $\\implies$ 重排可以任意指定和',
       proof: [
-        '设 $\\sum a_n$ 条件收敛。记 $p_n := a_n^{+}$、$q_n := a_n^{-}$（正部与负部），则 $\\sum a_n = \\sum p_n - \\sum q_n$ 收敛。',
-        '',
-        '1. **两个非负级数都发散**：若 $\\sum p_n$ 与 $\\sum q_n$ 都收敛，则 $\\sum |a_n| = \\sum p_n + \\sum q_n$ 收敛，与条件收敛矛盾；\n\n若只有一个收敛，则另一个必须也收敛（因为 $\\sum a_n$ 收敛），同样矛盾。\n\n故 $\\sum p_n = \\sum q_n = +\\infty$。',
-        '2. **构造重排**：给定实数 $s$。规则是「**每步取最早尚未使用的那一项**」：先把正项按下标顺序逐项加到部分和上，一越过 $s$ 就停；再按同样的规则取负项，一低于 $s$ 就停；如此循环。\n\n为什么这是**重排**（而不是子列）：第 1 步说正项、负项之和都发散，故每次「停」只消耗有限多项；两个池子各有无穷多项待用，于是归纳地看**每个下标迟早被取到、且只取一次**，得到 $\\sigma$ 使输出序列是 $a_{\\sigma(1)},a_{\\sigma(2)},\\ldots$。⚠️ 这一步不能省：只说「逐项加起来」而不交代「未用项按最早优先」，就还没证明它是重排。',
-        '3. **收敛到 $s$**：由 $a_n \\to 0$，给定 $\\varepsilon > 0$ 取 $N$ 使 $n > N$ 时 $\\lvert a_n\\rvert < \\varepsilon$。构造用到的下标迟早都超过 $N$，此后**每一步**都把部分和挪动不到 $\\varepsilon$；而构造保证部分和一次次从 $s$ 的一侧**跨到**另一侧。两件事合起来：一旦越过 $N$，之后**所有**部分和都满足 $\\lvert\\text{部分和} - s\\rvert < \\varepsilon$，故部分和 $\\to s$。\n\n⚠️ 原文只说「越界那一步的幅度不超过跨过前与 $s$ 的距离」——那只是**一步**的估计；要得到的是「之后**每一步**都在 $s$ 的 $\\varepsilon$-邻域里」，靠的是「位移 $< \\varepsilon$」加上「不断来回跨」。',
-        '4. 若想收敛到 $+\\infty$：第 $k$ 轮先把正项加到部分和 $> k$，再取**一项**负项；如此反复（仍按「最早未用项」取，故仍是重排）。每轮只加一个负项、其余都是抬高，故部分和 $\\to +\\infty$。\n\n若想让它**不收敛**：第 $k$ 轮把「在 $s$ 上方的停点」抬到 $s + k$、「在下方的停点」压到 $s - k$（幅度逐轮放大），仍按最早未用项取。于是部分和在 $s$ 两侧来回摆而摆幅不收，故发散（极限不存在，也不是 $\\pm\\infty$）。∎'
+        "由条件收敛的正负部发散定理，严格正项总和为 $+\\infty$，严格负项的相反数总和也为 $+\\infty$。这两个下标池各有无穷多个下标。由级数收敛知 $a_n\\to0$。把严格正项、严格负项、零项的下标分别按原顺序列出。每次从所在池取最早未使用的下标，每轮末尾若还有零项就取一个。去掉任一有限前缀后，两个严格符号池仍可分别把和抬升或降低任意多。",
+        "",
+        "**有限目标。** 给定 $s\\in\\mathbb{R}$，每轮先取正项直至部分和严格大于 $s$，再取负项直至部分和严格小于 $s$。各段有限。从第二轮起，各段至少取一项，因此两个符号池以及零项池的每个下标都恰被取一次。每次真正越界时与 $s$ 的距离不超过越界项的绝对值。越界下标互异且 $a_n\\to0$，故这些误差趋于零。相邻停点之间部分和单调，插零时不变，因此全部部分和趋于 $s$。",
+        "",
+        "**目标 $+\\infty$。** 第 $k$ 轮先至少取一个正项，再取正项直至和严格大于 $k$，随后恰取一个负项 $a_{j_k}$。轮末和大于 $k-|a_{j_k}|$，此下界趋于 $+\\infty$。每轮正项阶段的部分和不低于上轮轮末和，取负项后及插零时不低于本轮轮末和，故全部部分和趋于 $+\\infty$。两池每轮各取至少一项，插零规则亦耗尽零项，所以得到双射。对 $-a_n$ 作此构造得到原级数趋于 $-\\infty$ 的重排。",
+        "",
+        "**无扩展实极限。** 第 $k$ 轮取正项使和严格大于 $k$，再取负项使和严格小于 $-k$。两段有限且各至少取一项（初始和为零），插零规则不变，因此仍是双射。正负停点分别趋于 $+\\infty$ 和 $-\\infty$，故部分和不存在扩展实极限。∎"
       ].join('\n'),
-      note: '第 1 步是全部的关键：**条件收敛 = 正部与负部各自发散、但两者之差收敛**。这条证明也是「$a_n \\to 0$ 是必要条件」最有价值的一次使用。'
+      note: "两个符号池提供越界所需的项，通项趋零控制有限目标的误差。"
     },
     {
       id: 'imp.series-product',
       kind: 'implication',
-      sources: ['def.absolute-convergence', 'thm.rearrangement'],
+      sources: ["thm.absolute-implies-convergent", "prop.limit-arithmetic", "thm.monotone-convergence", "prop.complex-triangle"],
       target: 'thm.series-product',
-      title: '重排不变 + 二重和 $\\implies$ Cauchy 乘积公式',
+      title: "有限三角部分和与尾项估计推出 Cauchy 乘积公式",
       proof: [
-        '设 $A := \\sum a_n$、$B := \\sum b_n$ 都绝对收敛，记 $A_N := \\sum_{n \\le N} a_n$、$B_N := \\sum_{n \\le N} b_n$。',
-        '',
-        '1. **对角线与方形的关系**：$A_N B_N = \\sum_{m, n \\le N} a_m b_n$ 是二重和的一个「方形」部分和。',
-        '2. **绝对收敛性**：$\\sum_{m, n} |a_m b_n| = \\bigl( \\sum_m |a_m| \\bigr)\\bigl( \\sum_n |b_n| \\bigr) < \\infty$（二重非负和按任一方式展布都相等），故二重绝对收敛，任一重排都不改变和，且和 $= AB$。',
-        '3. **按对角线重排**：把 $\\sum_{m, n} a_m b_n$ 按 $m + n$ 分组，第 $n$ 组之和正是 $c_n = \\sum_{k \\le n} a_k b_{n-k}$。由第 2 步的重排不变性，$\\sum c_n = AB$。',
-        '4. **$\\sum c_n$ 绝对收敛**：同理对 $\\sum_{m,n} |a_m b_n|$ 按对角线分组，得 $\\sum |c_n| \\le \\sum_{m,n}|a_m b_n| < \\infty$。',
-        '',
-        '**反例（不绝对收敛时失败）**：取 $a_n = b_n = \\frac{(-1)^{n}}{\\sqrt{n+1}}$，两个级数由 Abel–Dirichlet 收敛，但 $c_n = (-1)^{n}\\sum_{k \\le n} \\frac{1}{\\sqrt{(k+1)(n-k+1)}}$ 的绝对值 $\\ge \\frac{2(n+1)}{n+2} \\to 2$，故 $c_n \\not\\to 0$，乘积级数发散。\n\n∎'
+        "记 $A_N=\\sum_{n=0}^N a_n$、$B_N=\\sum_{n=0}^N b_n$，以及 $U=\\sum_{n=0}^{\\infty}|a_n|$、$V=\\sum_{n=0}^{\\infty}|b_n|$。由绝对收敛蕴含收敛，$A_N\\to A$、$B_N\\to B$。实数乘积的极限由极限四则运算给出。对复数情形，把乘法展开为实部和虚部的实数乘积与和，仍由同一运算律得 $A_NB_N\\to AB$（实部与虚部的收敛等价于复数收敛，由模的上下界可见）。",
+        "",
+        "令 $T_N=\\sum_{k=0}^N c_k=\\sum_{m+n\\le N}a_mb_n$，这里 $m,n\\ge0$，等式只重组有限项。取 $M=\\lfloor N/2\\rfloor$。方形 $0\\le m,n\\le M$ 包含于三角形 $m+n\\le N$，其和为 $A_MB_M$。差集中每项满足 $m>M$ 或 $n>M$，故由有限三角不等式、模的乘法性与有限和分配律，",
+        "",
+        "$$|T_N-A_MB_M|\\le V\\sum_{m>M}|a_m|+U\\sum_{n>M}|b_n|\\longrightarrow0.$$",
+        "",
+        "因为 $A_MB_M\\to AB$，所以 $T_N\\to AB$。另有",
+        "",
+        "$$\\sum_{k=0}^N|c_k|\\le \\sum_{m+n\\le N}|a_m b_n|\\le \\left(\\sum_{m=0}^N|a_m|\\right)\\left(\\sum_{n=0}^N|b_n|\\right)\\le UV.$$",
+        "",
+        "各非负绝对值级数的部分和分别以其和为上界。上式表明卷积系数的绝对值部分和非递减且有上界，由单调有界定理收敛。∎"
       ].join('\n'),
-      note: '第 2 步把「一维绝对收敛」升级成「二重绝对收敛」，这一步是全部技术的来源：二重和可以按任何顺序累加 —— 包括按对角线。'
+      note: "三角部分和与内接方形部分和之差由两列绝对值级数的尾和控制。"
     },
     {
       id: 'imp.kummer-ratio',

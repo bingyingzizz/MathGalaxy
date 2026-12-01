@@ -15,6 +15,14 @@
 | SR-6 | `node:thm.lax-milgram:statement` | 违反内容准则（指代「本图」） | 低 | open |
 | SR-7 | `edge:imp.det-exists-unique:proofs:0100325baefa0c01b113` | 违反内容准则（指代「本图」） | 低 | open |
 | SR-8 | 全站 1011 个字段 | 「反斜杠+反引号」写法 | 待查 | open（见下，已判明不是翻译问题） |
+| SR-9 | `node:def.conditional-convergence:notes` | 将实级数重排结论扩展到复数，收敛判别法的排他性断言 | 高 | resolved (Task 5F.4, v0.9.5 built) |
+| SR-10 | `node:def.series:notes` | 对存在保持原和的重排作错误限制 | 中 | resolved (Task 5F.4, v0.9.5 built) |
+| SR-11 | `node:thm.rearrangement:notes` | 旧证明思路有复数域缺口，重排表述笼统 | 中 | resolved (Task 5F.4, v0.9.5 built) |
+| SR-12 | `node:thm.riemann-rearrangement:notes` | 无穷差表述与不完整重排论证 | 高 | resolved (Task 5F.4, v0.9.5 built) |
+| SR-13 | `node:thm.series-product:notes` | 用未充分证明的二重和换序解释卷积 | 中 | resolved (Task 5F.4, v0.9.5 built) |
+| SR-14 | `node:thm.absolute-implies-convergent:statement` | 绝对收敛蕴含收敛的数域需明确 | 中 | resolved (Task 5F.4, v0.9.5 built) |
+| SR-15 | `node:thm.absolute-implies-convergent:notes` | 旧说明未区分实数 Cauchy 证明和复数情形 | 中 | resolved (Task 5F.4, v0.9.5 built) |
+| SR-16 | `edge:imp.absolute-implies:note` | 旧说明将只依赖实数准则的证明用于复级数 | 高 | resolved (Task 5F.4, v0.9.5 built) |
 
 ## SR-1 · Jensen 不等式缺假设
 - **原文**：「由此归纳得到 **Jensen 不等式**：若 $\lambda_i \ge 0$、$\sum_i \lambda_i = 1$，则 $$f\Bigl( \sum_i \lambda_i x_i \Bigr) \le \sum_i \lambda_i f(x_i)$$」
@@ -64,3 +72,8 @@
 bun tools/mg.mjs show def.convex-function --proof | head -30
 bun tools/llm/runner.mjs show --identities <identity> --pilot      # 并排看 pilot 译文
 ```
+
+## Task 5F.4 - 2026-12-01
+- SR-9 through SR-16: open -> resolved.
+- Reviewed corrections applied to the canonical graph; v0.9.5 build and preflight passed.
+- Translation status remains draft; formal certification remains false.
