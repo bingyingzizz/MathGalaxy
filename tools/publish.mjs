@@ -35,6 +35,7 @@
    ========================================================================== */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { renderDoc, esc } from './md.mjs';
 import { buildSitePages } from './sitepages.mjs';
@@ -512,26 +513,70 @@ console.log(`   阅读页：${DOCS.map((d) => d.file).join(' · ')} → read.htm
 /* ------------------------------- 星图研究：索引页 + 论文页 */
 // 索引页列条目，论文各自一页 —— 加新论文只要往这里加一行。
 const RESEARCH_PAGES = [
-  { src: 'research.html', out: 'research.html', pri: '0.8',
-    title: `星图研究 · ${USER}`,
-    desc: '星图研究：从整理数学星图过程中产生的推导笔记与论文稿。每条注明状态；未经同行评审。',
-    name: '星图研究' },
-  { src: 'research-p-liquid.html', out: 'research-p-liquid.html', pri: '0.9',
-    title: `紧群上 p-liquid 系数的正次数上同调：一般系数的反例 · ${USER}`,
-    desc: '预印本（未经同行评审）：对 G=SU(2) 与 V_p=coker(∂₄) 的平凡作用证明 H³(G,V_p)≠0，'
-      + '在一般 p-liquid 系数量词下否定 Clausen–Scholze Question 0.10.4；p-Banach 情形仍开。',
-    name: '紧群上 p-liquid 系数的正次数同调：一般系数的反例' },
-  { src: 'research-low-degree-vanishing.html', out: 'research-low-degree-vanishing.html', pri: '0.9',
-    title: `紧群上平凡 p-liquid 系数的低次上同调 · ${USER}`,
-    desc: '预印本（未经同行评审）：对任意紧群证明 H¹(G,V)=0、对 G=SU(2) 证明 H²(G,V)=0，'
-      + 'V 取任意 p-liquid 实系数；核心是一个不使用 Haar 平均的算子 2−f*。',
-    name: '紧群上平凡 p-liquid 系数的低次上同调' },
-  { src: 'research-hausdorff-p-banach.html', out: 'research-hausdorff-p-banach.html', pri: '0.9',
-    title: `紧群上 Hausdorff p-Banach 系数的正次数上同调 · ${USER}`,
-    desc: '预印本（未经同行评审）：对每个 0<p<1 构造 Hausdorff 实 p-Banach 系数与连续四余圈，'
-      + '证明 H⁴(SU(2),B_p)≠0，在 Hausdorff p-Banach 量词下否定 Clausen–Scholze Question 0.10.4；p=1 时正次全消失。',
-    name: '紧群上 Hausdorff p-Banach 系数的正次数上同调' },
-];
+  {
+    "src": "research.html",
+    "out": "research.html",
+    "pri": "0.8",
+    "name": "星图研究",
+    "desc": "紧群上同调与实五项方程的八篇预印本。未经同行评审。"
+  },
+  {
+    "src": "research-p-liquid.html",
+    "out": "research-p-liquid.html",
+    "pri": "0.9",
+    "name": "紧群上 p-liquid 系数的正次数上同调：一般系数的反例",
+    "desc": "构造使 SU(2) 的三次上同调非零的平凡 p-liquid 系数。该系数不来自 Hausdorff p-Banach 空间；后者在 0＜p＜1 时的三次普遍消失仍未解决。"
+  },
+  {
+    "src": "research-low-degree-vanishing.html",
+    "out": "research-low-degree-vanishing.html",
+    "pri": "0.9",
+    "name": "紧群上平凡 p-liquid 系数的低次上同调",
+    "desc": "证明任意紧群的内部 H¹ 和 SU(2) 的内部 H² 对平凡 p-liquid 实系数消失。论证以算子 2 − f* 代替 Haar 平均。"
+  },
+  {
+    "src": "research-hausdorff-p-banach.html",
+    "out": "research-hausdorff-p-banach.html",
+    "pri": "0.9",
+    "name": "紧群上 Hausdorff p-Banach 系数的正次数上同调",
+    "desc": "对 0＜p＜1 构造连续四次上同调非零的 Hausdorff p-Banach 系数，并证明三次余边界闭合。"
+  },
+  {
+    "src": "research-real-five-term-model.html",
+    "out": "research-real-five-term-model.html",
+    "pri": "0.9",
+    "name": "SU(2) 连续三次上同调的单变量模型",
+    "desc": "把 Hausdorff p-Banach 系数的连续三次上同调等同于实五项方程的连续解空间，并给出双向构造。"
+  },
+  {
+    "src": "research-atomic-homology-first-failure.html",
+    "out": "research-atomic-homology-first-failure.html",
+    "pri": "0.9",
+    "name": "原子同调与 p-Banach 上同调中填充的首次失效",
+    "desc": "给出最小原子填充质量的对偶公式，并用周期映射刻画连续上同调与余边界闭性之间的关系。"
+  },
+  {
+    "src": "research-compact-lie-classification.html",
+    "out": "research-compact-lie-classification.html",
+    "pri": "0.9",
+    "name": "紧李群的三次上同调与实五项调节子",
+    "desc": "用导出李代数上的不变二次型和实五项方程解空间描述紧李群的连续三次上同调，并给出高维旗标构造。"
+  },
+  {
+    "src": "research-endpoint-arithmetic.html",
+    "out": "research-endpoint-arithmetic.html",
+    "pri": "0.9",
+    "name": "实五项方程的精确端点表示与定量刚性",
+    "desc": "证明无条件的有限端点表示和次幂观测界，排除端点处任意正幂衰减的非零解。"
+  },
+  {
+    "src": "research-l0-detected-vanishing.html",
+    "out": "research-l0-detected-vanishing.html",
+    "pri": "0.9",
+    "name": "可测函数检测与三次上同调消失",
+    "desc": "若系数空间的点能被到 L⁰ 的连续线性映射分离，则 SU(2) 的连续三次上同调消失。"
+  }
+].map((page) => ({ ...page, title: `${page.name} · ${USER}` }));
 for (const rp of RESEARCH_PAGES) {
   fs.writeFileSync(path.join(STAGE, rp.out), fill(readSite(rp.src), {
     USER,
@@ -542,6 +587,7 @@ for (const rp of RESEARCH_PAGES) {
       title: rp.title,
       desc: rp.desc,
       url: `${SITE_ORIGIN}/${rp.out}`,
+      en: true,
       ld: {
         '@context': 'https://schema.org', '@type': 'WebPage',
         name: rp.name, url: `${SITE_ORIGIN}/${rp.out}`, inLanguage: 'zh-CN',
@@ -551,6 +597,55 @@ for (const rp of RESEARCH_PAGES) {
     }),
   }, 'site/' + rp.src));
 }
+// Preserve the versioned public PDFs when rebuilding the mirror. The reviewed
+// binaries live only in the personal site's publishing repository, not this project.
+const publicPreprints = [
+  {
+    "path": "papers/ghost-v0.7/paper-I-p-liquid-counterexample.pdf",
+    "sha256": "869e3a0225249fb27954678ca8513bec977f033bb718a50ff475526011fe6a3a"
+  },
+  {
+    "path": "papers/ghost-v0.7/paper-II-low-degree-vanishing.pdf",
+    "sha256": "5c98124da6e01648d40f56ffcec3d72cf87b3f6810e337f7cbf337a65f130bd0"
+  },
+  {
+    "path": "papers/ghost-v0.7/paper-III-hausdorff-p-banach.pdf",
+    "sha256": "d6376b4cb400e1e67757e7a5ff367a1dae911adf58623468e9211ef8f9ec9967"
+  },
+  {
+    "path": "papers/ghost-v0.7/paper-IV-real-five-term-model.pdf",
+    "sha256": "7c0dd7566af23fd1c0581b80a90293eff77184c08f8dfa56ede5eeeec27ad9ba"
+  },
+  {
+    "path": "papers/ghost-v0.7/paper-V-atomic-homology-first-failure.pdf",
+    "sha256": "9da05f024954b9906c041f646d9b0f0ea350994e24ab8b4754d10d20d67a240e"
+  },
+  {
+    "path": "papers/ghost-v0.7/paper-VI-compact-lie-classification.pdf",
+    "sha256": "3e25f0af40c1f6e8f131cb98606ed7814707c46a56c2d413e4128739c06c5986"
+  },
+  {
+    "path": "papers/ghost-v0.7/paper-VII-endpoint-arithmetic.pdf",
+    "sha256": "e808432f004c063eae4891a244f2f905c394a69a9f7e796a43479c24805d57e6"
+  },
+  {
+    "path": "papers/ghost-v0.7/paper-VIII-L0-detected-vanishing.pdf",
+    "sha256": "fa08c4ad5770bfa4f61eb9aa8d8e2d4575821bcc0d34abb42c3a08208b0a9a5b"
+  }
+];
+const publicPreprintOrigin = 'https://bingyingzizz.github.io';
+for (const { path: relativePath, sha256 } of publicPreprints) {
+  const response = await fetch(`${publicPreprintOrigin}/${relativePath}`, { signal: AbortSignal.timeout(30000) });
+  if (!response.ok) throw new Error(`Public preprint unavailable: ${relativePath} (${response.status})`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (createHash('sha256').update(bytes).digest('hex') !== sha256) {
+    throw new Error(`Public preprint checksum mismatch: ${relativePath}`);
+  }
+  const target = path.join(STAGE, relativePath);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, bytes);
+}
+
 console.log(`   研究页：${RESEARCH_PAGES.map((r) => r.out).join(' · ')}`);
 
 /* ------------------------------- 概念页：每个节点一份**真 HTML**（给搜索引擎） */
@@ -777,3 +872,4 @@ if (pushed) {
   console.log(`   · 站点仓库还没创建：https://github.com/new 建一个叫 ${SITE_REPO} 的 **public** 仓库`);
   console.log('   本地内容已经组装在 dist-site/，网络恢复后重跑一次即可。');
 }
+
