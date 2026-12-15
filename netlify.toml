@@ -1,0 +1,14 @@
+# Dedicated API preview only. Do not link this configuration to the public website.
+[build]
+  command = "node tools/ai-api/netlify-build.mjs"
+  publish = "netlify-api-preview"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[context.deploy-preview]
+  command = "node tools/ai-api/netlify-build.mjs --allow-stale-preview"
