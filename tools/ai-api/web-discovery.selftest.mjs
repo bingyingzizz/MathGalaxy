@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {writeWebDiscovery,linkDiscovery} from './web-discovery.mjs';
+import {readSnapshot} from './core.mjs';
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'mg-ai-web-'));
+const repo=fileURLToPath(new URL('../../',import.meta.url));
+try {
+ fs.copyFileSync(path.join(repo,'dist','graph.json'),path.join(root,'graph.json'));
+ fs.mkdirSync(path.join(root,'proofs'));
+ // The real proof used as the discovery example.
+ fs.copyFileSync(path.join(repo,'dist','proofs','imp.product.md'),path.join(root,'proofs','imp.product.md'));
+ const out=writeWebDiscovery({root,origin:'https://example.invalid',repo:'https://github.com/example/MathGalaxy'});
+ const api=readSnapshot();
+ const logicalCount=Object.entries(api.snapshot.audit.coverage).filter(([k])=>k!=='not-proof').reduce((a,[,v])=>a+v,0);
+ assert.equal(out.count,logicalCount);
+ assert.equal(out.manifest.graphSha256,api.snapshot.graphSha256);
+ assert.equal(out.manifest.web.transport,'static-read-only');
+ const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+ const records=fs.readdirSync(path.join(root,'ai','edges'));
+ assert.equal(records.length,logicalCount);
+ const good=JSON.parse(read('ai/edges/imp.product.json'));
+ assert.equal(good.audit.status,'pass');
+ assert.equal(good.sources.length,4);
+ assert.equal(good.proof,'../../proofs/imp.product.md');
+ const bad=JSON.parse(read('ai/edges/imp.calculus-of-fractions.json'));
+ assert.equal(bad.audit.status,'fail');
+ assert.equal(bad.audit.eligible,false);
+ assert.equal(bad.proof,null);
+ const html=read('ai/index.html');
+ assert(html.includes('manifest.json')&&html.includes('edge audit record'));
+ assert(html.includes('does not run a remote API or MCP server'));
+ assert(Buffer.byteLength(read('llms.txt'),'utf8')<=1300);
+ assert(read('llms.txt').includes('ai/index.html'));
+ const page='<html><head></head><body><main>Example</main></body></html>';
+ const linked=linkDiscovery(page,'../ai/index.html');
+ assert(linked.includes('rel="help"'));
+ assert(linked.includes('<a href="../ai/index.html">'));
+ assert.equal(linkDiscovery(linked,'../ai/index.html'),linked);
+ console.log('PASS: static discovery, all logical edge audit records, actual proof path, joint premises, fail gate, compact llms, ordinary links');
+} finally {fs.rmSync(root,{recursive:true,force:true})}

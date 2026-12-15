@@ -40,6 +40,12 @@ An implication is a **joint inference**, not merely a set of independent links. 
 
 Try [Zorn's lemma](https://bingyingzizz.github.io/mathgalaxy/?v=14b71b53#n=lem.zorn) or the [axiom of choice and well-ordering theorem](https://bingyingzizz.github.io/mathgalaxy/?v=14b71b53#e=eq.ac-wo).
 
+## AI interface (v1)
+
+MathGalaxy provides a local, structured interface for AI-assisted mathematical exploration: search, full statements and proofs, dependency subgraphs, candidate inference traces, and proposal drafts. CLI, MCP stdio, and loopback HTTP use one shared core. Joint premises and historical audit status remain explicit. This is a graph exploration interface, not a formal theorem prover; mathematical hypotheses and proofs still require verification.
+
+See [AI interface documentation and quick start](tools/ai-api/README.md).
+
 ## Mathematical principles
 
 Definitions and results are organized around mathematical constructions rather than course boundaries. Substantive premises are traceable; several premises may jointly imply a result. Valuable special cases and genuinely different proofs can coexist.

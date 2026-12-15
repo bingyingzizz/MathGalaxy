@@ -39,6 +39,7 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { renderDoc, esc } from './md.mjs';
 import { buildSitePages } from './sitepages.mjs';
+import { writeWebDiscovery, linkDiscovery } from './ai-api/web-discovery.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -669,7 +670,8 @@ if (mathErrors.length) {
 for (const p of conceptPages) {
   const f = path.join(STAGE, 'mathgalaxy', p.rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, p.html, 'utf8');
+  const relative = path.relative(path.dirname(f), path.join(STAGE,'mathgalaxy','ai','index.html')).split(path.sep).join('/');
+  fs.writeFileSync(f, linkDiscovery(p.html, relative), 'utf8');
 }
 console.log(`   概念页：${pageStats.nodes} 个概念 → ${pageStats.total} 个 HTML` +
   `（平均 ${(pageStats.avgBytes / 1024).toFixed(0)} KB，概念间内链平均 ` +
@@ -682,6 +684,20 @@ if (pageStats.orphan) console.log(`   ⚠️ 无出入边的孤立概念 ${pageS
 //   sitemap.xml  列**能被搜索引擎索引的 HTML 页**：入口 + 每个概念页 + all.html
 //   llms.txt     给 AI agent 的固定入口（约定放在域名根）：先读哪几份、怎么引用
 // ⚠️ 手写清单迟早和站点对不上 —— 一律现算。
+// Public AI discovery is generated from the staged graph, not a stale source snapshot.
+const aiDiscovery = writeWebDiscovery({root:path.join(STAGE,'mathgalaxy'),origin:SITE_ORIGIN,repo:REPO_URL});
+for (const [file,relative] of [['index.html','mathgalaxy/ai/index.html'],['read.html','mathgalaxy/ai/index.html']]) {
+  const f=path.join(STAGE,file);
+  fs.writeFileSync(f,linkDiscovery(fs.readFileSync(f,'utf8'),relative),'utf8');
+}
+// Keep the fixed viewport of the interactive graph: use existing protocol links.
+{
+  const f=path.join(STAGE,'mathgalaxy','index.html');
+  const html=fs.readFileSync(f,'utf8').replace('</head>','<link rel="help" href="ai/index.html" title="AI interface">\n</head>')
+    .replace(/href="llms\.txt"/g,'href="ai/index.html"');
+  fs.writeFileSync(f,html,'utf8');
+}
+console.log('   AI discovery: '+aiDiscovery.count+' logical edge audit records; static guide + manifest');
 const contentDirs = ['nodes', 'index', 'proofs', 'notes'];
 const contentMd = [];
 for (const d of contentDirs) {
@@ -701,6 +717,7 @@ const smEntries = [
   { loc: `${SITE_ORIGIN}/read.html`, pri: '0.8', date: gitDate('site') },
   ...RESEARCH_PAGES.map((r) => ({ loc: `${SITE_ORIGIN}/${r.out}`, pri: r.pri, date: gitDate('site') })),
   { loc: `${SITE_ORIGIN}/mathgalaxy/`, pri: '1.0', date: gitDate('src') },
+  { loc: SITE_ORIGIN+'/mathgalaxy/ai/index.html', pri: '0.8', date: gitDate('tools/ai-api') },
   { loc: `${SITE_ORIGIN}/mathgalaxy/all.html`, pri: '0.9', date: gitDate('src') },        // 全部概念的入口，爬虫从这儿进
   { loc: `${SITE_ORIGIN}/mathgalaxy/en/`, pri: '0.9', date: gitDate('src') },            // 英文总索引：英文查询的落点（2026-11-11）
   { loc: `${SITE_ORIGIN}/mathgalaxy/questions.html`, pri: '0.8', date: gitDate('src') },  // 184 条真实问法，长尾入口
@@ -795,28 +812,24 @@ fs.writeFileSync(path.join(STAGE, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY + '\n', '
 console.log(`   IndexNow key 文件：${INDEXNOW_KEY}.txt（提交用 tools/indexnow.mjs）`);
 
 // 根 llms.txt：AI agent 的约定入口。**必须在一次抓取之内**（同 dist 产物的 1300 B 口径）。
-const rootLlms = `# ${USER}.github.io
+const rootLlms = `# MathGalaxy / 数学星图
 
-个人站点。主体是**数学星图 MathGalaxy**：${cnt.nodes} 个数学概念按「星系 → 星团 → 恒星」三层组织，
-边是逻辑关系（推出 / 等价 / 定义引用 / 类比）。
+Mathematical knowledge graph: definitions, theorems, proofs and dependencies.
+AI guide: /mathgalaxy/ai/index.html
+Manifest: /mathgalaxy/ai/manifest.json
+Retrieval: /mathgalaxy/llms.txt
+Concepts: /mathgalaxy/all.html and /mathgalaxy/alias.md
+Read /mathgalaxy/nodes/{id}.md or .html; proofs/{edgeId}.md and ai/edges/{edgeId}.json under /mathgalaxy/.
+Check all joint premises and audit status. Historical PASS is not a formal certificate.
+Static web retrieval; local CLI/MCP/HTTP instructions in the AI guide.
 
-## 想读内容，按顺序
-
-- \`/mathgalaxy/llms.txt\`    星图的检索协议 —— **先读这份**，说清每种产物怎么用
-- \`/mathgalaxy/index.md\`    索引：星系、星团、节点 id
-- \`/mathgalaxy/nodes/<id>.md\`  一概念一文件，多数 ≤ 1300 B，可整份读；同名 \`.html\` 是完整单页（MathML、不分页，大得多）
-- \`/read.html\`              给人读的：读图指南 / 记号对照表 / 内容准则 / 枢纽定理榜
-- \`/research-p-liquid.html\`  论文（英文）：p-liquid 正次数上同调反例
-- \`/research-low-degree-vanishing.html\`  论文（英文）：p-liquid 低次上同调消隐
-- \`/research-hausdorff-p-banach.html\`  论文（英文）：Hausdorff p-Banach 正次数上同调反例
-
-## 程序化使用
-
-- \`/mathgalaxy/graph.json\`  全量图（约 ${fileSize('graph.json')}），schema 见 \`/mathgalaxy/reading.md\`
-
-## 许可
-
-内容 **CC BY 4.0**（署名即可）；代码 MIT。引用写节点 id + 版本，条款见 \`/mathgalaxy/LICENSE.txt\`。
+中文：先读 AI 指南，按节点和证明 ID 检索，中文陈述为准。
+Research: /research.html
+- /research-p-liquid.html
+- /research-low-degree-vanishing.html
+- /research-hausdorff-p-banach.html
+Bulk data: /mathgalaxy/graph.json. Reader guide: /read.html.
+Content CC BY 4.0; code MIT; cite ID and content version.
 `;
 const rootLlmsBytes = Buffer.byteLength(rootLlms, 'utf8');
 if (rootLlmsBytes > 1250) {
