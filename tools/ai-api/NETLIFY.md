@@ -14,3 +14,9 @@ A mismatched graph/audit pair fails the default build. For temporary transport t
 Use a dedicated unpublished Netlify deploy, never --prod. The existing probe production deployment and MathGalaxy website must remain unchanged. Do not claim a stale snapshot is current, or a reviewed candidate is a proof. Synchronize a genuine audited graph and rerun tests before accepting the preview. Do not regenerate verdicts or alter the audit hash to silence a mismatch.
 
 Example routes: /v1/search?query=flat%20module ; /v1/node?id=... ; /v1/edge?id=... ; /v1/ignite?seeds=...,...&mode=reviewed. Read full proof before using it. Public production needs a separate resource/rate-limit review.
+
+Verify a draft against the same checkout with Node 22 or later.
+
+    node tools/ai-api/netlify-live.selftest.mjs https://DRAFT_HOST
+
+The test checks all routes, error responses and the joint premises of imp.found-to-noself.
