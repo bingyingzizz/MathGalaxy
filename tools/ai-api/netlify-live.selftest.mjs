@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {readSnapshot} from './tools/ai-api/core.mjs';
-import {createGetHandler} from './tools/ai-api/get.mjs';
+import {readSnapshot} from './core.mjs';
+import {createGetHandler} from './get.mjs';
 const handler=createGetHandler(readSnapshot()), base=process.argv[2];
 if (!base || new URL(base).protocol !== 'https:') throw new Error('Supply the HTTPS draft URL');
 for(const path of ['health','meta','methods','search?query='+encodeURIComponent('平坦模'),'search?query=injective%20module','node?id=def.flat-module','edge?id=imp.found-to-noself','neighbors?id=def.flat-module','dependencies?id=def.flat-module&depth=2','subgraph?ids=ax.found,ax.pair,thm.noself','ignite?seeds=ax.found&seeds=ax.pair&mode=reviewed','ignite?seeds=ax.pair&mode=reviewed','ignite?seeds=ax.found&mode=reviewed','search','node?id=nope.x','proposal']){
