@@ -51,6 +51,13 @@ MG.uiEn = {
       'Interface language: Chinese / English — click to switch to English',
     '回到站点首页（bingyingzizz.github.io）': 'Back to the site home (bingyingzizz.github.io)',
     '设置：显示 / 隐藏界面元素': 'Settings: show / hide interface elements',
+    /* 2026-12 界面重设计：图标按钮的无障碍名 + 品牌星点（只是界面外壳） */
+    '星图工具': 'Map tools',
+    '放大': 'Zoom in',
+    '缩小': 'Zoom out',
+    '适配全部节点': 'Fit all nodes',
+    '站点首页': 'Site home',
+    '数学星图 MathGalaxy · 站点首页': 'MathGalaxy · site home',
 
     /* ------------------------------------------------------ 设置窗口 */
     '设置': 'Settings',

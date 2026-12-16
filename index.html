@@ -28,7 +28,7 @@
 <!-- 站点图标：三个点连成的一小段星座（内联 SVG，不额外请求）。
      ⚠️ href 里的 < > # 是**裸写**的，不是 URL 转义 —— 这是 data:image/svg+xml 的可行写法，
      各家浏览器都吃；换成 %3C 那种反而在 file:// 下偶发不显示。 -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M9 9 23 15 12 24' stroke='%234f7cf5' stroke-width='1.7' fill='none' opacity='.5'/><circle cx='9' cy='9' r='3.2' fill='%234f7cf5'/><circle cx='23' cy='15' r='3.2' fill='%234f7cf5'/><circle cx='12' cy='24' r='3.2' fill='%234f7cf5'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M9 9 23 15 12 24' stroke='%233552d8' stroke-width='1.7' fill='none' opacity='.5'/><circle cx='9' cy='9' r='3.2' fill='%233552d8'/><circle cx='23' cy='15' r='3.6' fill='%23a8741a'/><circle cx='12' cy='24' r='3.2' fill='%233552d8'/></svg>">
 <link rel="stylesheet" href="src/ui/styles.css" />
 <!-- ⭐ 主题第一帧脚本（ENG-003）：必须在加载样式与任何模块之前跑。
      优先级：?theme= → localStorage → auto（跟随 prefers-color-scheme）。
@@ -121,31 +121,35 @@
 #mgl-mark { position: relative; width: 90px; height: 90px; margin-bottom: 20px; }
 #mgl-mark b {
   position: absolute; height: 1px; border-radius: 1px;
-  background: #4f7cf5; opacity: .3; transform-origin: 0 50%;
+  background: #3552d8; opacity: .32; transform-origin: 0 50%;
 }
 #mgl-mark b:nth-of-type(1) { left: 14px; top: 14px; width: 65px; transform: rotate(17.9deg); }
 #mgl-mark b:nth-of-type(2) { left: 30px; top: 76px; width: 62px; transform: rotate(-42.4deg); }
 #mgl-mark i {
   position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
-  border-radius: 50%; background: #4f7cf5;
+  border-radius: 50%; background: #3552d8;
   animation: mgl-twinkle 2.4s ease-in-out infinite;
 }
 #mgl-mark i:nth-of-type(1) { left: 14px; top: 14px; }
-#mgl-mark i:nth-of-type(2) { left: 76px; top: 34px; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; animation-delay: .35s; }
+#mgl-mark i:nth-of-type(2) { left: 76px; top: 34px; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; animation-delay: .35s; background: #a8741a; }
 #mgl-mark i:nth-of-type(3) { left: 30px; top: 76px; animation-delay: .7s; }
 @keyframes mgl-twinkle {
   0%, 100% { opacity: .26; transform: scale(.72); }
   50%      { opacity: 1;   transform: scale(1.12); }
 }
 
-#mgl-name { font-size: 17px; font-weight: 600; letter-spacing: .16em; }
+#mgl-name { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Microsoft YaHei", Georgia, serif;
+  font-size: 20px; font-weight: 600; letter-spacing: .14em; }
+html[data-theme="dark"] #mgl-mark b, html[data-theme="dark"] #mgl-mark i { background: #9fb4ff; }
+html[data-theme="dark"] #mgl-mark i:nth-of-type(2) { background: #e2b65c; }
+html[data-theme="dark"] #mgl-fill { background: linear-gradient(90deg, #7d93e6, #9fb4ff); }
 #mgl-text {
   margin-top: 9px; min-height: 1.25em;
   font-size: 12.5px; letter-spacing: .04em; color: var(--ink-soft, #7b818b);
 }
 #mgl-bar {
   margin-top: 20px; width: 176px; height: 3px; border-radius: 3px;
-  background: var(--accent-bg, rgba(79, 124, 245, .13)); overflow: hidden;
+  background: var(--accent-bg, rgba(53, 82, 216, .12)); overflow: hidden;
 }
 /* ⚠️ 进度条只动 transform（走合成器）：主线程在 computeLayout 里卡死 4 秒时，
       scaleX 照样在动；换成 width / background-position 就会冻住，看着像挂了。
@@ -154,14 +158,14 @@
       「进度条忽然倒退」。（踩过：基础值是 .04 ⇒ 接管那一瞬间从 80% 跳回 4%。） */
 #mgl-fill {
   display: block; width: 100%; height: 100%; border-radius: 3px;
-  background: linear-gradient(90deg, #6d93f7, #4f7cf5);
+  background: linear-gradient(90deg, #6d82e6, #3552d8);
   transform: scaleX(.88); transform-origin: 0 50%; will-change: transform;
   animation: mgl-creep 9s cubic-bezier(.14, .62, .12, 1) forwards;
 }
 @keyframes mgl-creep { from { transform: scaleX(.04); } to { transform: scaleX(.88); } }
 #mg-loading.mgl-real #mgl-fill { animation: none; transition: transform .35s ease-out; }
 #mg-loading.mgl-fail #mgl-fill { background: #d0483c; }
-#mgl-hint { margin-top: 26px; font-size: 11px; letter-spacing: .14em; color: var(--ink-faint, #b7bcc4); }
+#mgl-hint { margin-top: 26px; font-size: 10.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--ink-faint, #b7bcc4); }
 /* 关了 JS 时显示：静态索引页，不是隐藏文字（<noscript> 只在不跑脚本时渲染） */
 #mg-noscript { max-width: 720px; margin: 48px auto; padding: 0 20px; font-size: 14px; line-height: 1.8; color: #1c1c1e; }
 #mg-noscript h1 { font-size: 22px; margin: 0 0 12px; }
@@ -331,6 +335,7 @@ window.MG = window.MG || {};
 
 <!-- ===== 左上角：搜索 ===== -->
 <div id="search-box" class="floating">
+  <a class="mg-mark" href="../" title="数学星图 MathGalaxy · 站点首页" data-t-title="数学星图 MathGalaxy · 站点首页" aria-label="站点首页" data-t-aria="站点首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ln" d="M8 9 23 15 12 25"/><circle class="st" cx="8" cy="9" r="3.1"/><circle class="st b" cx="23" cy="15" r="3.6"/><circle class="st" cx="12" cy="25" r="3.1"/></svg></a>
   <span class="search-icon" aria-hidden="true">
     <svg viewBox="0 0 16 16" width="14" height="14"><path d="M7 1a6 6 0 1 0 3.7 10.7l3.3 3.3 1-1-3.3-3.3A6 6 0 0 0 7 1Zm0 1.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
   </span>
@@ -346,18 +351,25 @@ window.MG = window.MG || {};
 </div>
 
 <!-- ===== 右上角：工具条 ===== -->
-<div id="toolbar" class="floating">
-  <button data-act="zoom-in"  title="放大（+）" data-t-title="放大（+）">＋</button>
-  <button data-act="zoom-out" title="缩小（−）" data-t-title="缩小（−）">－</button>
-  <button data-act="fit"      title="适配全部节点（0）" data-t-title="适配全部节点（0）">⤢</button>
+<div id="toolbar" class="floating" role="toolbar" aria-label="星图工具" data-t-aria="星图工具">
+  <!-- 2026-12 重设计：按钮分成三段（镜头 / 怎么画 / 去别处），图标是内联 SVG（不加请求）。
+       ⚠️ app.js 用 closest('button') + data-act 分派，分组 <span> 不影响事件。 -->
+  <span class="tb-group">
+  <button data-act="zoom-in"  class="tb-icon" title="放大（+）" data-t-title="放大（+）" aria-label="放大" data-t-aria="放大"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></button>
+  <button data-act="zoom-out" class="tb-icon" title="缩小（−）" data-t-title="缩小（−）" aria-label="缩小" data-t-aria="缩小"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11"/></svg></button>
+  <button data-act="fit"      class="tb-icon" title="适配全部节点（0）" data-t-title="适配全部节点（0）" aria-label="适配全部节点" data-t-aria="适配全部节点"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4"/><circle cx="10" cy="10" r="1.6"/></svg></button>
+  </span>
   <span class="tb-sep"></span>
+  <span class="tb-group">
   <button data-act="toggle-trunk"    class="toggle" title="主干模式：只留学习主线上的节点（缩小时它们的名字也先出现）" data-t-title="主干模式：只留学习主线上的节点（缩小时它们的名字也先出现）" data-t="主干">主干</button>
   <button data-act="toggle-defs"    class="toggle on" title="显示 / 隐藏「定义引用」蓝线" data-t-title="显示 / 隐藏「定义引用」蓝线" data-t="定义线">定义线</button>
   <button data-act="toggle-labels"  class="toggle on" title="显示 / 隐藏节点名称" data-t-title="显示 / 隐藏节点名称" data-t="名称">名称</button>
   <button data-act="toggle-explore" class="toggle" title="探索模式：把「类比」这类弱边提亮（平时压得很淡）" data-t-title="探索模式：把「类比」这类弱边提亮（平时压得很淡）" data-t="探索">探索</button>
   <button data-act="toggle-alledges" class="toggle" title="全部连线：连跨星团、跨板块的长线也画出来（远看会更密；平时只在放大后出现）" data-t-title="全部连线：连跨星团、跨板块的长线也画出来（远看会更密；平时只在放大后出现）" data-t="全部连线">全部连线</button>
   <button data-act="toggle-wheel"  class="toggle on" title="滚轮：缩放 ⇄ 平移" data-t-title="滚轮：缩放 ⇄ 平移" data-t="滚轮·缩放">滚轮·缩放</button>
+  </span>
   <span class="tb-sep"></span>
+  <span class="tb-group">
   <!-- 界面语言（T2.4 的入口，2026-10-16 补）：**按钮上写的是「切过去之后会变成什么语言」** ——
        中文模式显示 EN、英文模式显示 中文。点击 = 写入 localStorage + 重载（⛔ 不做运行时热切换：
        那样会出现「半个界面是英文」的中间态）。语言判定与阅读页同一套，见 src/core/i18n.js。 -->
@@ -365,8 +377,9 @@ window.MG = window.MG || {};
   <!-- 回站点首页。用 <a> 而不是 <button>：它是导航，能中键/右键新标签打开、能复制链接。
        ⚠️ 别人从 GitHub 或帖子里点进来是**直接落在 /mathgalaxy/**，此前页面上没有一条
           回到站点首页的路（只有底部那行小字里的链接），这个按钮补的就是它。 -->
-  <a class="tb-home" href="../" title="回到站点首页（bingyingzizz.github.io）" data-t-title="回到站点首页（bingyingzizz.github.io）">⌂</a>
-  <button data-act="settings" id="tb-settings" title="设置：显示 / 隐藏界面元素" data-t-title="设置：显示 / 隐藏界面元素" aria-expanded="false" aria-controls="settings">⚙</button>
+  <a class="tb-home tb-icon" href="../" title="回到站点首页（bingyingzizz.github.io）" data-t-title="回到站点首页（bingyingzizz.github.io）" aria-label="站点首页" data-t-aria="站点首页"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.2 10 3.8l6.5 5.4M5.5 7.8v8.2h9V7.8"/></svg></a>
+  <button data-act="settings" id="tb-settings" title="设置：显示 / 隐藏界面元素" data-t-title="设置：显示 / 隐藏界面元素" aria-expanded="false" aria-controls="settings" class="tb-icon" aria-label="设置" data-t-aria="设置"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.8v2.1M10 15.1v2.1M2.8 10h2.1M15.1 10h2.1M4.9 4.9l1.5 1.5M13.6 13.6l1.5 1.5M4.9 15.1l1.5-1.5M13.6 6.4l1.5-1.5"/></svg></button>
+  </span>
 </div>
 
 <!-- ===== 设置：居中的模态窗口（不是挂在工具条下面的小浮层） =====

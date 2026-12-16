@@ -46,7 +46,14 @@ const enPageExists = (id) => {
  * ⚠️ 公式钩子必须在这里装好再调用 U.md()：util.js 里那两个钩子是运行时查
  *    `MG.renderInlineMath` / `MG.renderBlockMath` 的，没装就退化成 <code>。
  */
-export function loadEngine() {
+export function loadEngine(opts = {}) {
+  /* ⭐ 2026-12（界面重设计 · AI 检索）：`mathSource: true` ⇒ 公式**仍在构建期用 KaTeX 校验**
+     （失败照样硬失败），但写进页面的是 LaTeX 原文 `<span class="mx">$…$</span>`，
+     由 assets/mathrender.js 在浏览器里排版。
+     为什么：构建期渲染的 KaTeX HTML+MathML 被抓取工具抽成纯文本后是一串逐字母换行的乱码
+     （`𝑓 𝑛 } ⊆ 𝐿 1 {f n ​ }⊆L 1`），AI 读不出公式 —— 这是外部 AI「先要下载 graph.json」的
+     直接原因之一。原文 `$…$` 对人（排版后）和对 AI（不跑脚本）都可读，页面也小得多。 */
+  const mathSource = !!opts.mathSource;
   const katexSrc = fs.readFileSync(path.join(ROOT, 'src', 'ui', 'katex.min.js'), 'utf8');
   const kMod = { exports: {} };
   new Function('module', 'exports', katexSrc)(kMod, kMod.exports);
@@ -83,14 +90,19 @@ export function loadEngine() {
 
   // 渲染失败的公式：收集起来，跑完一次性报（不许静默降级）
   const mathErrors = [];
-  const opts = { throwOnError: true, output: 'htmlAndMathml', strict: false };
-
+  const kopts = { throwOnError: true, output: 'htmlAndMathml', strict: false };
   win.MG.renderInlineMath = (tex) => {
-    try { return katex.renderToString(tex, { ...opts, displayMode: false }); }
+    try {
+      const html = katex.renderToString(tex, { ...kopts, displayMode: false });
+      return mathSource ? '<span class="mx">$' + esc(tex) + '$</span>' : html;
+    }
     catch (e) { mathErrors.push({ mode: 'inline', tex, msg: String(e.message).slice(0, 160) }); return '<code>' + esc(tex) + '</code>'; }
   };
   win.MG.renderBlockMath = (tex) => {
-    try { return katex.renderToString(tex, { ...opts, displayMode: true }); }
+    try {
+      const html = katex.renderToString(tex, { ...kopts, displayMode: true });
+      return mathSource ? '<div class="mx mx-d">$$' + esc(tex) + '$$</div>' : html;
+    }
     catch (e) { mathErrors.push({ mode: 'block', tex, msg: String(e.message).slice(0, 160) }); return '<div class="math-block">' + esc(tex) + '</div>'; }
   };
 
@@ -214,7 +226,7 @@ export function stripMd(s) {
     .trim();
 }
 
-function clip(s, n) {
+export function clip(s, n) {
   const t = String(s == null ? '' : s);
   return t.length <= n ? t : t.slice(0, n - 1).replace(/[\s，,、;；:：]+$/, '') + '…';
 }
@@ -236,13 +248,19 @@ export function endsOf(e) {
   }
 }
 
-const KIND_NAME = {
+/** 有独立证明页的边：推出（含推论）与等价 —— 这两类每条都带证明正文。 */
+export function hasProofPage(e) {
+  return !!(e && e.id && (e.kind === 'implication' || e.kind === 'equivalence') &&
+    (e.proof || (Array.isArray(e.proofs) && e.proofs.length)));
+}
+
+export const KIND_NAME = {
   implication: '推出',
   equivalence: '等价',
   definition: '定义引用',
   analogy: '类比',
 };
-const TYPE_NAME = {
+export const TYPE_NAME = {
   axiom: '公理', definition: '定义', theorem: '定理',
   lemma: '引理', proposition: '命题', corollary: '推论', example: '例',
 };
@@ -250,7 +268,7 @@ const TYPE_NAME = {
 /* ------------------------------------------------------------ 页面片段 */
 
 /** 节点页之间的相对链接（同目录，文件名就是 id + .html） */
-const nodeHref = (id) => encodeURIComponent(String(id).replace(/\./g, '.')) + '.html';
+export const nodeHref = (id) => encodeURIComponent(String(id).replace(/\./g, '.')) + '.html';
 
 /**
  * 一条边在「当前节点」视角下渲染成一行：对方是主角，边是说明。
@@ -271,6 +289,15 @@ function edgeRow(e, curId, side, byId, U) {
        implication —— 箭头就是推出方向；
        definition  —— 边的方向是「定义 → 用到它的结论」，所以要**反过来读**，
                       写成「本页 → 子群」会被误读成「群推出子群」。 */
+  /* ⭐ 2026-12：多前提推出（sources 有多个）在「出边」一侧以前只写「本页 ⟹ 结论」，
+     读者看不出**还需要哪些别的前提**。现在把同一条边的其它前提一起列出来：
+     「本页 + A + B ⟹ 结论」—— 这条边的数学含义本来就是「全部前提合起来推出结论」。 */
+  const coPrem = (e.kind === 'implication' && side === 'out')
+    ? from.filter((x) => x !== curId).map((id) => {
+        const n = byId.get(id);
+        return '<a href="' + nodeHref(id) + '">' + esc(n ? n.label : id) + '</a>';
+      })
+    : [];
   let head;
   if (e.kind === 'definition') {
     head = side === 'in'
@@ -281,7 +308,8 @@ function edgeRow(e, curId, side, byId, U) {
   } else if (e.kind === 'implication') {
     head = side === 'in'
       ? links + ' <span class="arrow">⟹</span> 本页'
-      : '本页 <span class="arrow">⟹</span> ' + links;
+      : '本页' + (coPrem.length ? ' <span class="plus">+</span> ' + coPrem.join(' <span class="plus">+</span> ') : '') +
+        ' <span class="arrow">⟹</span> ' + links;
   } else {
     head = links;
   }
@@ -305,9 +333,17 @@ function edgeRow(e, curId, side, byId, U) {
   const titleHtml = e.title ? '<div class="edge-title">' + U.titleHtml(e.title) + '</div>' : '';
   const noteHtml = e.note ? '<div class="edge-note">' + U.md(e.note) + '</div>' : '';
 
+  /* 有证明的边（推出 / 等价）另有独立的证明页 proofs/<边id>.html；这里给一个固定链接与锚点。 */
+  const derived = e.kind === 'implication' && e.layer === false;
+  const proofLink = hasProofPage(e)
+    ? '<a class="edge-perma" href="../proofs/' + encodeURIComponent(e.id) + '.html" title="证明页（独立网页）">证明页 ↗</a>'
+    : '';
+  const multiTag = (e.kind === 'implication' && from.length > 1)
+    ? '<span class="multi" title="多前提：全部前提合起来推出结论">' + from.length + ' 前提</span>' : '';
   return [
-    '<li class="edge' + (e.strength === 'weak' ? ' weak' : '') + '">',
-    '  <div class="edge-line">' + head + '<span class="kind">' + (KIND_NAME[e.kind] || e.kind) + '</span></div>',
+    '<li class="edge' + (e.strength === 'weak' ? ' weak' : '') + '" data-kind="' + esc(derived ? 'derived' : e.kind) + '"' +
+      (e.id ? ' id="e-' + esc(e.id) + '"' : '') + '>',
+    '  <div class="edge-line"><span class="edge-head">' + head + '</span><span class="kind">' + (derived ? '推论' : (KIND_NAME[e.kind] || e.kind)) + '</span>' + multiTag + proofLink + '</div>',
     '  ' + titleHtml,
     '  ' + proof + multi,
     '  ' + noteHtml,
@@ -340,18 +376,18 @@ function relationSection(title, edges, curId, side, byId, U) {
    英文查询命中的永远只有标题里那个名字。独立英文页有真正的英文正文，能和中文页
    互标 hreflang，也能单独进 sitemap。
    ⛔ 不机翻没有英文的节点 —— 半吊子的机器英文比没有更糟；中文页始终是权威版本。 */
-const TYPE_EN = {
+export const TYPE_EN = {
   axiom: 'Axiom', definition: 'Definition', theorem: 'Theorem',
   lemma: 'Lemma', proposition: 'Proposition', corollary: 'Corollary', example: 'Example',
 };
 
 /** 有没有英文正文。判定口径**只有这一处**：nodePage、英文页、总索引都调它。 */
-function hasEnHtmlOf(n) {
+export function hasEnHtmlOf(n) {
   return !!(String(n.abstract_en || '').trim() || String(n.statement_en || '').trim());
 }
 
 /** 英文名在数据里常常是句中小写（`axiom of choice`）—— 当标题用要首字母大写。 */
-function capFirst(s) {
+export function capFirst(s) {
   s = String(s == null ? '' : s);
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
@@ -375,7 +411,12 @@ const LANG_BOOT = '<script>(function(){try{' +
   '}catch(e){document.documentElement.setAttribute("data-lang","zh");}})();</script>';
 
 /** 语言层脚本标签：`../../` 是 nodes/ 与 en/ 的层数，`../` 是 mathgalaxy/ 这一层。 */
-const langScript = (prefix) => '<script src="' + prefix + 'assets/lang.js" defer></script>';
+const langOnly = (prefix) => '<script src="' + prefix + 'assets/lang.js" defer></script>';
+/* 公式：页面里写的是 LaTeX 原文（见 loadEngine 的 mathSource），这两个脚本在浏览器里排版。
+   defer 按文档顺序执行 ⇒ katex 先于 mathrender。没有 JS 时读者看到的就是 $…$ 原文。 */
+export const mathScripts = (prefix) => '<script src="' + prefix + 'assets/katex.min.js" defer></script>' +
+  '<script src="' + prefix + 'assets/mathrender.js" defer></script>';
+const langScript = (prefix) => langOnly(prefix) + '\n' + mathScripts(prefix);
 
 /**
  * 顶部语言开关。三种情形必须分清（这是「不造假英文」的那条线）：
@@ -517,8 +558,8 @@ ${langScript('../../')}
   <span class="crumb-path">
   <a href="../en/">MathGalaxy</a><span class="sep">›</span>
   <a href="../all.html">All concepts</a><span class="sep">›</span>
-  ${region ? '<a href="../all.html#' + esc(node.region) + '">' + esc(region.en || region.name) + '</a><span class="sep">›</span>' : ''}
-  ${cluster ? '<a href="../all.html#' + esc(node.cluster) + '">' + esc(cluster.en || cluster.name) + '</a><span class="sep">›</span>' : ''}
+  ${region ? '<a href="../browse/#' + esc(node.region) + '">' + esc(region.en || region.name) + '</a><span class="sep">›</span>' : ''}
+  ${cluster ? '<a href="../browse/' + esc(node.cluster) + '.html">' + esc(cluster.en || cluster.name) + '</a><span class="sep">›</span>' : ''}
   <span aria-current="page">${esc(enName)}</span>
   </span>
   ${langSwitch({ cur: 'en', zhHref: esc(node.id) + '.html' })}
@@ -564,7 +605,7 @@ ${langScript('../../')}
 </main>
 
 <footer class="np-foot">
-  <p>MathGalaxy · content ${esc(ctx.version)} · English abstract, Chinese text authoritative</p>
+  <p>MathGalaxy · content ${esc(ctx.version)}${ctx.snapshot ? ' · snapshot <code>' + esc(ctx.snapshot.id) + '</code>' : ''} · English text is a draft translation; the Chinese text is authoritative</p>
   <p>Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, engine MIT ·
      <a href="../LICENSE.txt">license</a> · generated from the same graph as the Chinese page</p>
 </footer>
@@ -769,9 +810,9 @@ function nodePage(node, rel, ctx) {
 
   // 面包屑：星图 → 星系 → 星团 → 本页
   const crumbs = [
-    { name: '数学星图', url: origin + '/mathgalaxy/all.html' },
-    { name: crumbRegion, url: origin + '/mathgalaxy/all.html#' + encodeURIComponent(node.region) },
-    { name: crumbCluster, url: origin + '/mathgalaxy/all.html#' + encodeURIComponent(node.cluster) },
+    { name: '数学星图', url: origin + '/mathgalaxy/browse/' },
+    { name: crumbRegion, url: origin + '/mathgalaxy/browse/#' + encodeURIComponent(node.region) },
+    { name: crumbCluster, url: origin + '/mathgalaxy/browse/' + encodeURIComponent(node.cluster) + '.html' },
     { name: node.label, url },
   ];
   const crumbHtml = crumbs.map((c, i) =>
@@ -1011,7 +1052,8 @@ ${langScript('../../')}
     <h2>继续</h2>
     <p>
       <a href="../#n=${encodeURIComponent(node.id)}">在星图里打开「${esc(node.label)}」</a>　·　
-      <a href="../all.html">全部 ${ctx.nodeCount} 个概念</a>　·　
+      <a href="../browse/${esc(node.cluster)}.html">本星团目录</a>　·　
+      <a href="../browse/">分层目录</a>　·　
       <a href="${esc(node.id)}.md">Markdown 原文</a>　·　
       ${hasEnPage ? `<a href="${esc(enPageRel)}" hreflang="en">English entry</a>　·　` : ''}<a href="../../read.html">读图指南与记号表</a>
     </p>
@@ -1020,7 +1062,7 @@ ${langScript('../../')}
 </main>
 
 <footer class="np-foot">
-  <p>数学星图 MathGalaxy · 内容 ${esc(version)} · 内容以
+  <p>数学星图 MathGalaxy · 内容 ${esc(version)}${ctx.snapshot ? ' · 快照 <code>' + esc(ctx.snapshot.id) + '</code>' : ''} · 内容以
      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授权，代码 MIT</p>
   <p>引用请写节点 id <code>${esc(node.id)}</code> 与内容版本 ·
     条款见 <a href="../LICENSE.txt">LICENSE</a> ·
@@ -1297,6 +1339,7 @@ function questionsPage(ctx) {
 <link rel="stylesheet" href="../assets/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/node.css">
+${mathScripts('../')}
 </head>
 <body class="all-page">
 
@@ -1345,8 +1388,8 @@ ${items}
  * 生成全部概念页。
  * @returns {{ pages: {rel:string, html:string}[], stats: object, mathErrors: object[] }}
  */
-export function buildSitePages(graph, { origin, user }) {
-  const { U, mathErrors, aliases } = loadEngine();
+export function buildSitePages(graph, { origin, user, snapshot = null }) {
+  const { U, mathErrors, aliases } = loadEngine({ mathSource: true });
 
   const regions = new Map(graph.regions.map((r) => [r.id, r]));
   const clusters = new Map(graph.clusters.map((c) => [c.id, c]));
@@ -1388,7 +1431,7 @@ export function buildSitePages(graph, { origin, user }) {
   }
 
   const ctx = {
-    U, regions, clusters, byId, graph, origin, user, clusterMembers, akaOf, hooksOf, aliases,
+    U, regions, clusters, byId, graph, origin, user, clusterMembers, akaOf, hooksOf, aliases, snapshot,
     version: graph.meta.version,
     updated: String(graph.meta.generated).slice(0, 10),
     nodeCount: graph.nodes.length,
@@ -1440,6 +1483,8 @@ export function buildSitePages(graph, { origin, user }) {
 
   return {
     pages,
+    /* 目录页 / 证明页（tools/siteatlas.mjs）复用同一个渲染器与别名表，避免第二次起 KaTeX 引擎 */
+    shared: { U, akaOf },
     stats: {
       nodes: graph.nodes.length,
       total: pages.length,

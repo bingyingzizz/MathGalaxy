@@ -40,6 +40,7 @@ import { spawnSync } from 'node:child_process';
 import { renderDoc, esc } from './md.mjs';
 import { buildSitePages } from './sitepages.mjs';
 import { writeWebDiscovery, linkDiscovery } from './ai-api/web-discovery.mjs';
+import { buildAtlasPages, graphSnapshot, skySvg, siteLlms } from './siteatlas.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -194,6 +195,10 @@ fs.mkdirSync(path.join(STAGE, 'mathgalaxy'), { recursive: true });
   const appSrc = path.join(DIST, 'mathgalaxy.html');
   const appHtml = fs.readFileSync(appSrc, 'utf8').replace(/(href=")read\.html/g, '$1../read.html');
   fs.writeFileSync(path.join(STAGE, 'mathgalaxy', 'index.html'), appHtml);
+  // The standalone loader checks this optional manifest on startup.
+  const externalDir = path.join(STAGE, 'mathgalaxy', 'src/data/external');
+  fs.mkdirSync(externalDir, { recursive: true });
+  fs.writeFileSync(path.join(externalDir, 'index.json'), JSON.stringify({ packs: [] }));
 }
 for (const f of ['graph.json', 'graph.md', 'llms.txt', 'layout.json', 'policy.md', 'reading.md', 'hubs.md', 'hubs-full.md', 'index.md',
                  'notation.md', 'notation-full.md', 'alias.md', 'gaps.md', 'audit.md', 'LICENSE.txt', 'LICENSE-CC-BY-4.0.txt']) {
@@ -293,8 +298,21 @@ const SITE_REPO_URL = `https://github.com/${USER}/${SITE_REPO}`;
  * 填 {{占位符}}。填完还残留**已知名字**的占位符 = 模板和脚本对不上，
  * 直接失败 —— 否则 {{COUNTS}} 会原样发到线上，这种事语法上完全看不出来。
  */
-const KNOWN = ['USER', 'COUNTS', 'STRONG_WEAK', 'UPDATED', 'REPO', 'SITE_REPO', 'NAV', 'DOCS', 'HEAD_EXTRA',
-  'SIZE_GRAPH_MD', 'SIZE_GRAPH_JSON', 'SIZE_SINGLE'];
+const KNOWN = ['USER', 'COUNTS', 'COUNTS_EN', 'STRONG_WEAK', 'UPDATED', 'REPO', 'SITE_REPO', 'NAV', 'DOCS', 'HEAD_EXTRA',
+  'SIZE_GRAPH_MD', 'SIZE_GRAPH_JSON', 'SIZE_SINGLE',
+  'N_NODES', 'N_EDGES', 'N_CLUSTERS', 'N_REGIONS', 'VERSION', 'SNAPSHOT'];
+
+/* ⭐ 单一权威快照（2026-12）：首页、目录页、概念页页脚、llms.txt、snapshot.json 的
+   数字 / 版本 / 指纹**全部**从这一份 dist/graph.json 现算，不再各写各的。
+   sourceCommit 记下「这个站点是从哪个提交组装的」——调查发现线上 v0.9.5 来自一个
+   从未推送的本地提交，没有这条记录就无从追溯。 */
+const graph = JSON.parse(fs.readFileSync(path.join(DIST, 'graph.json'), 'utf8'));
+const gitOut = (a) => { const r = spawnSync('git', a, { cwd: ROOT, encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : null; };
+const snapshot = graphSnapshot(graph, {
+  sourceCommit: gitOut(['rev-parse', 'HEAD']),
+  sourceDirty: (gitOut(['status', '--porcelain', '--', 'src', 'dist']) || '') !== '',
+  assembled: new Date().toISOString(),
+});
 /* 文件大小：**现量**。以前首页把「graph.md 约 420 KB / graph.json 约 550 KB」写死了，
    2026-11-02 实测已经涨到 3.3 MB / 4.7 MB（两边全图、每条边带证明）—— 这种数字
    必须从 dist/ 里量出来，⛔ 不许手写。 */
@@ -354,7 +372,14 @@ const SITE_ORIGIN = LIVE_URL.replace(/\/$/, '');   // 站点绝对地址（无�
 // 首页
 fs.writeFileSync(path.join(STAGE, 'index.html'), fill(readSite('index.html'), {
   USER,
-  COUNTS: `${cnt.regions} 星系 / ${cnt.clusters} 星团 / ${cnt.nodes} 节点 / ${cnt.edges} 连线`,
+  COUNTS: `${snapshot.counts.regions} 星系 / ${snapshot.counts.clusters} 星团 / ${snapshot.counts.nodes} 节点 / ${snapshot.counts.edges} 连线`,
+  COUNTS_EN: `${snapshot.counts.regions} galaxies / ${snapshot.counts.clusters} clusters / ${snapshot.counts.nodes} concepts / ${snapshot.counts.edges} edges`,
+  N_NODES: String(snapshot.counts.nodes),
+  N_EDGES: String(snapshot.counts.edges),
+  N_CLUSTERS: String(snapshot.counts.clusters),
+  N_REGIONS: String(snapshot.counts.regions),
+  VERSION: esc(String(snapshot.version)),
+  SNAPSHOT: snapshot.id,
   STRONG_WEAK: `强边 ${cnt.strong}，弱边 ${cnt.weak}`,
   SIZE_GRAPH_MD: fileSize('graph.md'),
   SIZE_GRAPH_JSON: fileSize('graph.json'),
@@ -657,9 +682,8 @@ console.log(`   研究页：${RESEARCH_PAGES.map((r) => r.out).join(' · ')}`);
 //   所以每个概念再出一份 HTML —— 标题是概念名、正文是陈述与证明、公式在构建期
 //   就渲染成静态 MathML，页面互链成网。
 // ⚠️ .md 一个都不动：它们是给 AI 的按需检索产物，llms.txt 那条协议照旧。
-const graph = JSON.parse(fs.readFileSync(path.join(DIST, 'graph.json'), 'utf8'));
-const { pages: conceptPages, stats: pageStats, mathErrors } = buildSitePages(graph, {
-  origin: SITE_ORIGIN, user: USER,
+const { pages: conceptPages, stats: pageStats, mathErrors, shared } = buildSitePages(graph, {
+  origin: SITE_ORIGIN, user: USER, snapshot,
 });
 // 公式渲染失败一律硬失败：静默降级会在页面上留一串裸 LaTeX
 if (mathErrors.length) {
@@ -677,6 +701,41 @@ console.log(`   概念页：${pageStats.nodes} 个概念 → ${pageStats.total} 
   `（平均 ${(pageStats.avgBytes / 1024).toFixed(0)} KB，概念间内链平均 ` +
   `${(graph.edges.length * 2 / pageStats.nodes).toFixed(1)} 条/页）`);
 if (pageStats.orphan) console.log(`   ⚠️ 无出入边的孤立概念 ${pageStats.orphan} 个：${pageStats.orphanSample.join(' ')}`);
+
+/* ---------------- 目录 / 名字索引 / 证明页（2026-12）：普通浏览就能读完整张图 ----------------
+   AI 用普通网页浏览读星图时，单文件应用（几 MB 的 JS）和 738 KB 的 all.html 都读不动，
+   于是只好去要 graph.json。这里补一套**小页面、真链接**的读法：
+     browse/            星系 → 星团
+     browse/<星团>.html  该星团全部概念：类型、名字、id、陈述、前提、证明链接
+     browse/names*.html 名字 / 别名 → 概念页
+     proofs/<边>.html    全部前提 ⟹ 结论 + 完整证明（与同名 .md 并列）
+   每页都有上限检查：太大的页对抓取工具等于不存在。 */
+const atlas = buildAtlasPages(graph, { U: shared.U, akaOf: shared.akaOf, origin: SITE_ORIGIN, snapshot });
+for (const p of atlas.pages) {
+  const f = path.join(STAGE, 'mathgalaxy', p.rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, p.html, 'utf8');
+}
+const ATLAS_MAX = 240 * 1024;
+if (atlas.stats.maxBytes > ATLAS_MAX) {
+  throw new Error(`目录页过大：${atlas.stats.maxPage} ${(atlas.stats.maxBytes / 1024).toFixed(0)} KB > ${ATLAS_MAX / 1024} KB —— 抓取工具读不完`);
+}
+console.log(`   目录 / 证明页：${atlas.stats.pages} 页（其中证明页 ${atlas.stats.proofs}），最大 ` +
+  `${(atlas.stats.maxBytes / 1024).toFixed(0)} KB（${atlas.stats.maxPage}）`);
+
+// 首页星空图：真实布局画的小 SVG（只读 graph + layout，不碰引擎）
+fs.writeFileSync(path.join(STAGE, 'assets', 'sky.svg'), skySvg(graph, layoutMeta), 'utf8');
+
+// 快照记录：这份站点由哪份图、哪个提交组装（机器可读，供核对线上 / 本地是否一致）
+fs.writeFileSync(path.join(STAGE, 'mathgalaxy', 'snapshot.json'), JSON.stringify(snapshot, null, 2) + '\n', 'utf8');
+
+// 站点版 llms.txt 覆盖 dist 拷来的那份：站点上首推 HTML 目录，.md 协议降为备选
+const siteLlmsTxt = siteLlms(snapshot);
+const siteLlmsBytes = Buffer.byteLength(siteLlmsTxt, 'utf8');
+if (siteLlmsBytes > 1300) throw new Error(`mathgalaxy/llms.txt 过大：${siteLlmsBytes} B > 1300 B`);
+fs.writeFileSync(path.join(STAGE, 'mathgalaxy', 'llms.txt'), siteLlmsTxt, 'utf8');
+console.log(`   快照 ${snapshot.id}（${snapshot.version}，提交 ${String(snapshot.sourceCommit).slice(0, 9)}` +
+  `${snapshot.sourceDirty ? ' + 未提交改动' : ''}）→ snapshot.json · llms.txt ${siteLlmsBytes} B`);
 
 /* -------------------- 站点根：给爬虫与 AI agent 的入口文件 -------------------- */
 // 三个文件的分工：
@@ -724,6 +783,11 @@ const smEntries = [
   ...['index.md', 'llms.txt', 'reading.md', 'policy.md', 'hubs.md', 'notation.md', 'alias.md',
       'LICENSE.txt', 'LICENSE-CC-BY-4.0.txt']
     .map((f) => ({ loc: `${SITE_ORIGIN}/mathgalaxy/${f}`, pri: '0.4', date: gitDate('dist/' + f) })),
+  // 目录 / 名字索引 / 证明页（HTML，可索引；也是 AI 普通浏览的主路）
+  ...atlas.pages.map((p) => ({
+    loc: `${SITE_ORIGIN}/mathgalaxy/${p.rel.replace(/index\.html$/, '')}`,
+    pri: p.rel.startsWith('browse/') ? '0.8' : '0.5', date: gitDate('src'),
+  })),
   // 概念页：一个概念一页，这才是能被「搜概念名」命中的东西
   ...conceptPages.filter((p) => p.rel.startsWith('nodes/')).map((p) => ({
     loc: `${SITE_ORIGIN}/mathgalaxy/${p.rel}`, pri: '0.7',
