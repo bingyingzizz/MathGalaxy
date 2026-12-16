@@ -7,6 +7,7 @@ const {counts}=api.call('meta').result;
 const allowStale=process.argv.includes('--allow-stale-preview');
 if(allowStale&&process.env.CONTEXT==='production')throw new Error('Stale preview forbidden in production');
 if(!api.snapshot.audit.snapshotMatch&&!allowStale)throw new Error('Graph SHA-256 differs from audit baseline; synchronize the audited graph first');
+if(!allowStale && (api.snapshot.audit.coverage.unreviewed || api.snapshot.audit.coverage.stale))throw new Error('Audit coverage incomplete or stale');
 const graph=fs.readFileSync(DEFAULT_GRAPH,'utf8');
 const audit=fs.readFileSync(DEFAULT_AUDIT,'utf8');
 const aliases=loadAliases();
